@@ -6,7 +6,7 @@ import javafx.stage.Stage;
 public class Main extends Application {
     @Override
     public void start(Stage stage) {
-        stage.setScene(new Scene(new Label("JavaFX works!"), 300, 100));
+        stage.setScene(new Scene(new Label("Yayyyy JavaFX works!"), 300, 100));
         stage.setTitle("Chess");
         stage.show();
     }
