@@ -1,0 +1,15 @@
+# Maven build output
+target/
+
+# Leftovers from the old no-build-tools setup
+javafx-sdk/
+bin/
+lib/
+
+# Editor settings (personal to each person)
+.vscode/
+.idea/
+*.iml
+
+# Mac junk
+.DS_Store
