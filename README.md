@@ -1,9 +1,5 @@
 # Chess-Group8
 A simple chess game for CSC-331 (Group #8)
 
-I say we could split task between each other.
-
-I could do the UI and make the art too (Gabe) (I can also do some other stuff.)
-
-# Fri Nov 13th 5:03 PM:
-Added JavaFX using Maven. How to run it: you don't have to download JavaFX, it should downloads by itself the first time you run it. Just clone the repo, open a terminal in the folder and type `./mvnw javafx:run` (Mac) or `mvnw.cmd javafx:run` (Windows). First time takes like a minute. Put your code in `src/main/java/`. -Gabe
+# Right Now
+![alt text](<Screenshot 2026-11-16 at 6.15.43 PM.png>)
