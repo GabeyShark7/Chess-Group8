@@ -4,6 +4,7 @@ A simple chess game for CSC-331 (Group #8)
 # TO RUN:
 Windows (PowerShell or Command Prompt):
 .\mvnw.cmd clean javafx:run
+
 Mac / Linux (or Git Bash on Windows):
 ./mvnw clean javafx:run
 
