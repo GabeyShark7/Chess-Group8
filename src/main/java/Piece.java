@@ -31,6 +31,15 @@ public abstract class Piece {
         }
     } 
 
+    //Every piece type MUST write its own version of this
+    public abstract boolean canMove(Board board, int fromRow, int fromCol, int toRow, int toCol);
+
+    //Shared helper and is true if the target square is empty or has an enemy
+    protected boolean isEmptyOrEnemy(Board board, int row, int col) {
+        Piece target = board.getPiece(row, col);
+        return target == null || !target.getColor().equals(color);
+    }
+
     //Pretty self explanatory
     public Image getImage() {
         return image;

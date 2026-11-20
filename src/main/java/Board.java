@@ -1,5 +1,9 @@
 public class Board {
     private Piece[][] squares = new Piece[8][8];
+    // -1 means nothing selected
+    private int selectedRow = -1;
+    private int selectedCol = -1;
+
 
     public Board() {
         setup();
@@ -21,6 +25,7 @@ public class Board {
         //Rows 2-5 stay emtpy because thats how chess starts
     }
 
+
     private Piece makePiece(char type, String color) {
         switch (type) {
             case 'R': return new Rook(color);
@@ -35,4 +40,24 @@ public class Board {
     public Piece getPiece(int row, int col) {
         return squares[row][col];
     }
+    
+    //Returns true if (row, col) is now selected, false if it was deselected
+    public boolean select(int row, int col) {
+        if (row == selectedRow && col == selectedCol) {
+            selectedRow = -1;
+            selectedCol = -1;
+            return false;
+        }
+        selectedRow = row;
+        selectedCol = col;
+        return true;
+    }
+
+    public int getSelectedRow() { 
+        return selectedRow; 
+    }
+    public int getSelectedCol() { 
+        return selectedCol; 
+    }
+
 }
