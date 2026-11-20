@@ -7,9 +7,24 @@ public abstract class Piece {
     //When color is "black" the player is black
     protected String color;
     protected Image image;
+    public enum Rank{
+        PAWN,
+        KNIGHT,
+        BISHOP,
+        ROOK,
+        QUEEN,
+        KING,
+        NULL
+    }
+    protected Rank rank;
+    protected int moveCount = 0;
+    protected int row;
+    protected int col;
 
-    public Piece (String color) {
+    public Piece (String color, int row, int col) {
         this.color = color;
+        this.row = row;
+        this.col = col;
         setImage();
     }
 
@@ -40,4 +55,38 @@ public abstract class Piece {
     public String getColor() {
         return color;
     }
+
+    public Rank getRank(){
+        return rank;
+    }
+
+    public int getRow(){
+        return row;
+    }
+
+    public int getCol(){
+        return col;
+    }
+
+    public int getMoveCount(){
+        return moveCount;
+    }
+
+    @Override
+    public String toString(){
+        if(rank != null){
+            switch(rank) {
+                case PAWN: return "P";
+                case KNIGHT: return "N";
+                case BISHOP: return "B";
+                case ROOK: return "R";
+                case QUEEN: return "Q";
+                case KING: return "K";
+                default: return "_";
+            }
+        } else {
+            return "_";
+        }
+    }
+
 }

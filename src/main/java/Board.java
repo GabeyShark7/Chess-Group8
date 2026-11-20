@@ -1,6 +1,7 @@
 public class Board {
     private Piece[][] squares = new Piece[8][8];
 
+
     public Board() {
         setup();
     }
@@ -11,28 +12,48 @@ public class Board {
 
         for (int col = 0; col < 8; col++) {
             //These are the back rows
-            squares[0][col] = makePiece(backRow.charAt(col), "black");
-            squares[7][col] = makePiece(backRow.charAt(col), "white");
+            makePiece(backRow.charAt(col), "black", 0, col);
+            makePiece(backRow.charAt(col), "white", 7, col);
 
             //These are the pawns
-            squares[1][col] = new Pawn("black");
-            squares[6][col] = new Pawn("white");
+            makePiece('P',"black",1,col);
+            makePiece('P',"black",6,col);
         }
         //Rows 2-5 stay emtpy because thats how chess starts
     }
 
-    private Piece makePiece(char type, String color) {
+    private void makePiece(char type, String color, int row, int col) {
+        Piece myPiece;
         switch (type) {
-            case 'R': return new Rook(color);
-            case 'N': return new Knight(color);
-            case 'B': return new Bishop(color);
-            case 'Q': return new Queen(color);
-            case 'K': return new King(color);
-            default: return null;
+            case 'R': myPiece = new Rook(color, row, col); break;
+            case 'N': myPiece = new Knight(color, row, col); break;
+            case 'B': myPiece = new Bishop(color, row, col); break;
+            case 'Q': myPiece = new Queen(color, row, col); break;
+            case 'K': myPiece = new King(color, row, col); break;
+            default: myPiece = new Pawn(color, row, col); break;
         }
+        squares[row][col] = myPiece;
     }
 
     public Piece getPiece(int row, int col) {
         return squares[row][col];
+    }
+
+    @Override
+    public String toString(){
+        String toPrint = "";
+        for (int row = 0; row < 8; row++) {
+            for (int col = 0; col < 8; col++) {
+                Piece cell = squares[row][col];
+                if(cell != null){
+                    toPrint += cell;
+                } else {
+                    toPrint += "_";
+                }
+                toPrint += " ";
+            }
+            toPrint += "\n";
+        }
+        return toPrint;
     }
 }
