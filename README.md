@@ -4,7 +4,9 @@ A simple chess game for CSC-331 (Group #8)
 # NOTES (Aidan):
 Board.makePiece() now additionally takes row and col, and directly places a new piece on the board,
 instead of returning a new piece.
+
 Pieces now have enum Rank rank, int row, and int col attributes. (I think enums are cool)
+
 Board and Piece can now be printed.
 
 # Notes (Gabe):
