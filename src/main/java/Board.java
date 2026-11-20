@@ -1,5 +1,8 @@
 public class Board {
     private Piece[][] squares = new Piece[8][8];
+    // -1 means nothing selected
+    private int selectedRow = -1;
+    private int selectedCol = -1;
 
 
     public Board() {
@@ -38,6 +41,26 @@ public class Board {
     public Piece getPiece(int row, int col) {
         return squares[row][col];
     }
+
+    //Returns true if (row, col) is now selected, false if it was deselected
+    public boolean select(int row, int col) {
+        if (row == selectedRow && col == selectedCol) {
+            selectedRow = -1;
+            selectedCol = -1;
+            return false;
+        }
+        selectedRow = row;
+        selectedCol = col;
+        return true;
+    }
+
+    public int getSelectedRow() {
+        return selectedRow;
+    }
+    public int getSelectedCol() {
+        return selectedCol;
+    }
+
 
     @Override
     public String toString(){

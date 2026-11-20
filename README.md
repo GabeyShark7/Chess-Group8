@@ -1,14 +1,18 @@
 # Chess-Group8
 A simple chess game for CSC-331 (Group #8)
 
-# NOTES:
+# NOTES (Aidan):
 Board.makePiece() now additionally takes row and col, and directly places a new piece on the board,
 instead of returning a new piece.
 Pieces now have enum Rank rank, int row, and int col attributes. (I think enums are cool)
 Board and Piece can now be printed.
 
-# TODO?:
-Add a "hand" array to the board, and methods letting you "pick up" pieces and place them back.
+# Notes (Gabe):
+I made it so when you click on a cell it highlights that cell which we can use later on when implementing the pieces movement.
+
+I have also added two canMove() methods, the rest should return false for now but we gonna have to fix that soon.
+
+I've tried to comment as much as I can and I apologize if it's a mess. If it's jank, ask Claude. He knows better than me.
 
 # TO RUN:
 Windows (PowerShell or Command Prompt):
@@ -16,6 +20,3 @@ Windows (PowerShell or Command Prompt):
 
 Mac / Linux (or Git Bash on Windows):
 ./mvnw clean javafx:run
-
-# Right Now (None of the images were made with AI. I made them in a jank illustrator rip-off)
-![alt text](<Screenshot 2026-11-17 at 6.30.05 PM.png>)
