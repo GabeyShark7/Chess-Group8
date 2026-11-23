@@ -55,6 +55,33 @@ public abstract class Piece {
         return target == null || !target.getColor().equals(color);
     }
 
+    //This checks if a pathway is clear
+    //ONLY call this for straight or diagonal moves like a rook or bishop or queen
+    //Check the move shape FIRST with && or it will walk off the board and crash
+    //It only checks the squares in between not the end square but we can use isEmptyOrEnemy for that
+    protected boolean isPathClear(Board board, int fromRow, int fromCol, int toRow, int toCol) {
+        //Signum returns 1 for positive or -1 for negative or 0 for zero
+        int stepR = Integer.signum(toRow - fromRow);
+        int stepC = Integer.signum(toCol - fromCol);
+        int r = fromRow + stepR;
+        int c = fromCol + stepC;
+        while (r != toRow || c != toCol) {
+            if (board.getPiece(r, c) != null) {
+                return false;
+            }
+            r += stepR;
+            c += stepC;
+        }
+        return true;
+    }
+
+    //Whenever a piece moves this is what needs to be called
+    public void setPosition(int row, int col) {
+        this.row = row;
+        this.col = col;
+        moveCount++;
+    }
+
     //Pretty self explanatory
     public Image getImage() {
         return image;

@@ -6,11 +6,7 @@ make because that is so helpful and would make stuff easier to understand */
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.layout.GridPane;
-import javafx.scene.paint.Color;
-import javafx.scene.image.ImageView;
-import javafx.scene.layout.StackPane;
 import javafx.scene.input.MouseButton;
-import javafx.scene.shape.Rectangle;
 import javafx.geometry.Insets;
 import javafx.stage.Stage;
 
@@ -41,23 +37,37 @@ public class Main extends Application {
                 Tile tile = new Tile(row, col, TILE);
                 tiles[row][col] = tile;
 
-                Piece piece = board.getPiece(row, col);
-                //Checl whether the piece and image actually exists
-                if (piece != null && piece.getImage() != null) {
-                    ImageView view = new ImageView(piece.getImage());
-                    view.setFitWidth(TILE * IMAGE_SIZE_MULTIPLIER);
-                    view.setFitHeight(TILE * IMAGE_SIZE_MULTIPLIER);
-                    view.setPreserveRatio(true);
-                    tile.getChildren().add(view);
-                }
+                //Draw the starting piece on this tile because tile handles the image now
+                tile.setPiece(board.getPiece(row, col), TILE * IMAGE_SIZE_MULTIPLIER);
 
                 tile.setOnMouseClicked(e -> {
                     if (e.getButton() != MouseButton.PRIMARY) return;
+                    int r = tile.getRow();
+                    int c = tile.getCol();
+                    int selR = board.getSelectedRow();
+                    int selC = board.getSelectedCol();
 
-                    if (board.getSelectedRow() != -1) {
-                        tiles[board.getSelectedRow()][board.getSelectedCol()].setHighlighted(false);
+                    //If something is already selected try to move it to the clicked tile
+                    if (selR != -1) {
+                        tiles[selR][selC].setHighlighted(false);
+                        Piece selected = board.getPiece(selR, selC);
+                        if (selected.canMove(board, selR, selC, r, c)) {
+                            board.movePiece(selR, selC, r, c);
+                            board.clearSelection();
+                            //Redraw only the two tiles that changed
+                            tiles[selR][selC].setPiece(null, TILE * IMAGE_SIZE_MULTIPLIER);
+                            tiles[r][c].setPiece(board.getPiece(r, c), TILE * IMAGE_SIZE_MULTIPLIER);
+                            return;
+                        }
                     }
-                    if (board.select(tile.getRow(), tile.getCol())) {
+
+                    //Only let the player pick up their own pieces on their turn
+                    Piece clicked = board.getPiece(r, c);
+                    if (clicked == null || !clicked.getColor().equals(board.getTurn())) {
+                        board.clearSelection();
+                        return;
+                    }
+                    if (board.select(r, c)) {
                         tile.setHighlighted(true);
                     }
                 });

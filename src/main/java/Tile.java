@@ -1,7 +1,7 @@
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
-import javafx.scene.shape.StrokeType;
+import javafx.scene.image.ImageView;
 
 public class Tile extends StackPane {
     private final int row;
@@ -22,6 +22,20 @@ public class Tile extends StackPane {
         }
         square.setFill(baseColor);
         getChildren().add(square);
+    }
+
+    //Wipes whatever image was on this tile and draws the new piece or nothing if null
+    public void setPiece(Piece piece, double imageSize) {
+        //setAll keeps only the colored square and removes the old image
+        getChildren().setAll(square);
+        if (piece != null && piece.getImage() != null) {
+            ImageView view = new ImageView(piece.getImage());
+            view.setFitWidth(imageSize);
+            view.setFitHeight(imageSize);
+            //Dont remove this it causes the image to look weird if we change the sizing wrong
+            view.setPreserveRatio(true);
+            getChildren().add(view);
+        }
     }
 
     //Pick either highlighted or base color
