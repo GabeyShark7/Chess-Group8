@@ -2,10 +2,7 @@
 A simple chess game for CSC-331 (Group #8)
 
 # NOTES (Aidan):
-Board.makePiece() now additionally takes row and col, and directly places a new piece on the board,
-instead of returning a new piece.
-Pieces now have enum Rank rank, int row, and int col attributes. (I think enums are cool)
-Board and Piece can now be printed.
+Added Piece.checkValidMoves() to be used in future when determining check 
 
 # Notes (Gabe):
 I made it so when you click on a cell it highlights that cell which we can use later on when implementing the pieces movement.

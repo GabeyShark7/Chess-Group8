@@ -20,6 +20,7 @@ public abstract class Piece {
     protected int moveCount = 0;
     protected int row;
     protected int col;
+    public boolean[][] validMoves;
 
     public Piece (String color, int row, int col) {
         this.color = color;
@@ -79,6 +80,20 @@ public abstract class Piece {
 
     public int getMoveCount(){
         return moveCount;
+    }
+
+    public void checkMoves(Board board){
+        int sideLength = board.sideLength;
+        validMoves = new boolean[sideLength][sideLength];
+        for (int boardRow = 0; boardRow < sideLength; boardRow++) {
+            for (int boardCol = 0; boardCol < sideLength; boardCol++) {
+                    validMoves[boardRow][boardCol] = canMove(board, row, col, boardRow, boardCol);
+            }
+        }
+    }
+
+    public boolean[][] getValidMoves(){
+        return validMoves;
     }
 
     @Override

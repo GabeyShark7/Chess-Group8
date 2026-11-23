@@ -1,8 +1,11 @@
 public class Board {
-    private Piece[][] squares = new Piece[8][8];
+    public int sideLength = 8;
+    private Piece[][] squares = new Piece[sideLength][sideLength];
     // -1 means nothing selected
     private int selectedRow = -1;
     private int selectedCol = -1;
+    private int pieceCount = 32;
+    public Piece[] pieceList = new Piece[pieceCount];
 
 
     public Board() {
@@ -36,6 +39,12 @@ public class Board {
             default: myPiece = new Pawn(color, row, col); break;
         }
         squares[row][col] = myPiece;
+        for (int i = 0; i < pieceList.length; i++) {
+            if (pieceList[i] == null) {
+                pieceList[i] = myPiece;
+                break;
+            }
+        }
     }
 
     public Piece getPiece(int row, int col) {
