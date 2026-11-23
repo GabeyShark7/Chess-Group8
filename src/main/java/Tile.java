@@ -8,6 +8,12 @@ public class Tile extends StackPane {
     private final int col;
     private final Rectangle square;
     private final Color baseColor;
+    public enum TileColor{
+        BASE,
+        HIGHLIGHTED,
+        VALID
+    }
+    public TileColor currentColor = TileColor.BASE;
 
     public Tile(int row, int col, int size) {
         this.row = row;
@@ -38,9 +44,22 @@ public class Tile extends StackPane {
         }
     }
 
-    //Pick either highlighted or base color
-    public void setHighlighted(boolean on) {
-        square.setFill(on ? Color.web("#440a0a") : baseColor);
+    //Pick enum for color fill
+    public void setColor(TileColor color) {
+        currentColor = color;
+        switch (color) {
+            case TileColor.BASE:
+                square.setFill(baseColor);
+                break;
+            case TileColor.HIGHLIGHTED:
+                square.setFill(Color.web("440a0a"));
+                break;
+            case TileColor.VALID:
+                square.setFill(baseColor.interpolate(Color.YELLOW,0.3));
+                break;
+            default:
+                break;
+        }
     }
 
     public int getRow() { 

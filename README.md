@@ -2,7 +2,13 @@
 A simple chess game for CSC-331 (Group #8)
 
 # NOTES (Aidan):
-Added Piece.checkValidMoves() to be used in future when determining check 
+Added Piece.checkValidMoves() to be used in future when determining check.
+
+Changed Tile.setColor() to take an enum instead of a bool. adjusted all preexisting instances of method.
+
+When selecting a piece, valid moves are now highlighted.
+
+BUG: When piece row == col, valid squares in row aren't highlighted? I'll fix tmr.
 
 # NTOES (Gabe):
 All the pieces can move now. Click a piece then click where you want it to go and it switches turns after. White goes first.

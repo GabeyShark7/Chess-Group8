@@ -49,7 +49,7 @@ public class Main extends Application {
 
                     //If something is already selected try to move it to the clicked tile
                     if (selR != -1) {
-                        tiles[selR][selC].setHighlighted(false);
+                        tiles[selR][selC].setColor(Tile.TileColor.BASE);
                         Piece selected = board.getPiece(selR, selC);
                         if (selected.canMove(board, selR, selC, r, c)) {
                             board.movePiece(selR, selC, r, c);
@@ -57,7 +57,14 @@ public class Main extends Application {
                             //Redraw only the two tiles that changed
                             tiles[selR][selC].setPiece(null, TILE * IMAGE_SIZE_MULTIPLIER);
                             tiles[r][c].setPiece(board.getPiece(r, c), TILE * IMAGE_SIZE_MULTIPLIER);
-                            return;
+                        }
+                        // resets color of "valid" tiles
+                        for (int x = 0; x < tiles.length; x++) {
+                            for (int y = 0; y < tiles[0].length; y++) {
+                                if(tiles[x][y].currentColor == Tile.TileColor.VALID){
+                                    tiles[x][y].setColor(Tile.TileColor.BASE);
+                                }
+                            }
                         }
                     }
 
@@ -68,7 +75,22 @@ public class Main extends Application {
                         return;
                     }
                     if (board.select(r, c)) {
-                        tile.setHighlighted(true);
+
+                        tile.setColor(Tile.TileColor.HIGHLIGHTED);
+
+                        // sets color of all "valid" tiles, basically where the piece can move
+                        clicked.checkMoves(board);
+                        boolean[][] validMoves = clicked.getValidMoves();
+                        for (int x = 0; x < tiles.length; x++) {
+                            for (int y = 0; y < tiles[0].length; y++) {
+                                if(validMoves[x][y]){
+                                   if(tiles[x][x].currentColor != Tile.TileColor.HIGHLIGHTED){
+                                        tiles[x][y].setColor(Tile.TileColor.VALID);
+                                   }
+                                }
+                            }
+                        }
+
                     }
                 });
 
