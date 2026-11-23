@@ -23,7 +23,7 @@ public class Board {
 
             //These are the pawns
             makePiece('P',"black",1,col);
-            makePiece('P',"black",6,col);
+            makePiece('P',"white",6,col);
         }
         //Rows 2-5 stay emtpy because thats how chess starts
     }
@@ -51,7 +51,7 @@ public class Board {
         return squares[row][col];
     }
 
-    //Returns true if (row, col) is now selected, false if it was deselected
+    //Returns true if (row, col) is now selected but false if it was deselected
     public boolean select(int row, int col) {
         if (row == selectedRow && col == selectedCol) {
             selectedRow = -1;
@@ -70,6 +70,29 @@ public class Board {
         return selectedCol;
     }
 
+    //White always goes first in chess
+    private String turn = "white";
+
+    public String getTurn() {
+        return turn;
+    }
+
+    //Unselects whatever was selected
+    public void clearSelection() {
+        selectedRow = -1;
+        selectedCol = -1;
+    }
+
+    //Moves a piece and switches whose turn it is
+    //canMove() must be checked BEFORE calling this
+    //Capturing just happens by overwriting whatever was on the target square
+    public void movePiece(int fromRow, int fromCol, int toRow, int toCol) {
+        Piece p = squares[fromRow][fromCol];
+        squares[toRow][toCol] = p;
+        squares[fromRow][fromCol] = null;
+        p.setPosition(toRow, toCol);
+        turn = turn.equals("white") ? "black" : "white";
+    }
 
     @Override
     public String toString(){

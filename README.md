@@ -4,12 +4,14 @@ A simple chess game for CSC-331 (Group #8)
 # NOTES (Aidan):
 Added Piece.checkValidMoves() to be used in future when determining check 
 
-# Notes (Gabe):
-I made it so when you click on a cell it highlights that cell which we can use later on when implementing the pieces movement.
+# NTOES (Gabe):
+All the pieces can move now. Click a piece then click where you want it to go and it switches turns after. White goes first.
 
-I have also added two canMove() methods, the rest should return false for now but we gonna have to fix that soon.
+Fixed the white pawns being black.
 
-I've tried to comment as much as I can and I apologize if it's a mess. If it's jank, ask Claude. He knows better than me.
+Still gotta do check, checkmate, castling and all that stuff so the king can just get taken right now lol.
+
+It'd be great if someone can do the highlighting a next possible move. Im done for the day.
 
 # TO RUN:
 Windows (PowerShell or Command Prompt):

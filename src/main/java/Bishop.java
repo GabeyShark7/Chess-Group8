@@ -4,8 +4,12 @@ public class Bishop extends Piece {
         rank = Rank.BISHOP;
     }
 
+    //Bishops go diagonal so rows and cols change by the same amount
     @Override
     public boolean canMove(Board board, int fromRow, int fromCol, int toRow, int toCol) {
-        return false;
+        int dr = Math.abs(toRow - fromRow);
+        int dc = Math.abs(toCol - fromCol);
+        boolean diagonal = dr == dc && dr > 0;
+        return diagonal && isPathClear(board, fromRow, fromCol, toRow, toCol) && isEmptyOrEnemy(board, toRow, toCol);
     }
 }
