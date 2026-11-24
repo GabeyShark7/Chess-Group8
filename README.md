@@ -2,13 +2,17 @@
 A simple chess game for CSC-331 (Group #8)
 
 # NOTES (Aidan):
-Added Piece.checkValidMoves() to be used in future when determining check.
+Piece color is now an enum, code updated accordingly. (This was kinda needed for what I did)
 
-Changed Tile.setColor() to take an enum instead of a bool. adjusted all preexisting instances of method.
+Implemented boolean[grid row][grid col][player color] array for checking what cells are being targeted currently by what player. For check and checkmate.
 
-When selecting a piece, valid moves are now highlighted.
+King cannot move itself into check. 
 
-BUG: When piece row == col, valid squares in row aren't highlighted? I'll fix tmr. <--(Found the bug - "tiles[x][x]" on line 85 (Main.java) <--- Set it to tiles[x][y] - Gabe)
+Discovered attacks are not implemented
+
+Checkmate is not implemented
+
+![readmesceenshot.png](readmesceenshot.png)
 
 # NOTES (Gabe):
 Mades a small bug fix.

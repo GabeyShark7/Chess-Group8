@@ -6,6 +6,7 @@ public class Board {
     private int selectedCol = -1;
     private int pieceCount = 32;
     public Piece[] pieceList = new Piece[pieceCount];
+    public boolean[][][] targetedSquares = new boolean[sideLength][sideLength][Piece.PieceColor.values().length];
 
 
     public Board() {
@@ -18,17 +19,18 @@ public class Board {
 
         for (int col = 0; col < 8; col++) {
             //These are the back rows
-            makePiece(backRow.charAt(col), "black", 0, col);
-            makePiece(backRow.charAt(col), "white", 7, col);
+            makePiece(backRow.charAt(col), Piece.PieceColor.BLACK, 0, col);
+            makePiece(backRow.charAt(col), Piece.PieceColor.WHITE, 7, col);
 
             //These are the pawns
-            makePiece('P',"black",1,col);
-            makePiece('P',"white",6,col);
+            makePiece('P',Piece.PieceColor.BLACK,1,col);
+            makePiece('P',Piece.PieceColor.WHITE,6,col);
         }
         //Rows 2-5 stay emtpy because thats how chess starts
+        updateTargetedSquares();
     }
 
-    private void makePiece(char type, String color, int row, int col) {
+    private void makePiece(char type, Piece.PieceColor color, int row, int col) {
         Piece myPiece;
         switch (type) {
             case 'R': myPiece = new Rook(color, row, col); break;
@@ -71,9 +73,9 @@ public class Board {
     }
 
     //White always goes first in chess
-    private String turn = "white";
+    private Piece.PieceColor turn = Piece.PieceColor.WHITE;
 
-    public String getTurn() {
+    public Piece.PieceColor getTurn() {
         return turn;
     }
 
@@ -91,7 +93,55 @@ public class Board {
         squares[toRow][toCol] = p;
         squares[fromRow][fromCol] = null;
         p.setPosition(toRow, toCol);
-        turn = turn.equals("white") ? "black" : "white";
+        turn = turn.equals(Piece.PieceColor.WHITE) ? Piece.PieceColor.BLACK : Piece.PieceColor.WHITE;
+        p.checkMoves(this);
+        updateTargetedSquares();
+    }
+
+    // Updates the targeted squares array.
+    // [][][Piece.PieceColor.WHITE] is squares white is targeting
+    // [][][Piece.PieceColor.BLACK] is squares black is targeting
+    public void updateTargetedSquares(){
+
+        targetedSquares = new boolean[sideLength][sideLength][Piece.PieceColor.values().length];
+
+        for (int i = 0; i < pieceList.length; i++) {
+            Piece p = pieceList[i];
+            p.checkMoves(this);
+            boolean[][] validMoves = p.getValidMoves();
+            Piece.PieceColor color = p.getColor();
+
+            for(int x = 0; x < targetedSquares.length; x++){
+                for(int y = 0; y < targetedSquares[0].length; y++){
+                    if(!targetedSquares[x][y][color.ordinal()]){
+                        targetedSquares[x][y][color.ordinal()] = validMoves[x][y];
+                    }
+                }
+            }
+        }
+
+        System.out.println(printTargetedSquares());
+    }
+
+    public String printTargetedSquares(){
+        String toPrint = "";
+        for(int x = 0; x < targetedSquares[0][0].length; x++){
+            toPrint += targetedSquares[0][0][x];
+            toPrint += "\n";
+            for (int row = 0; row < 8; row++) {
+                for (int col = 0; col < 8; col++) {
+                    boolean cell = targetedSquares[row][col][x];
+                    if(cell){
+                        toPrint += "+";
+                    } else {
+                        toPrint += "_";
+                    }
+                    toPrint += " ";
+                }
+                toPrint += "\n";
+            }
+        }
+        return toPrint;
     }
 
     @Override

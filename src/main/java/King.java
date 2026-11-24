@@ -1,5 +1,5 @@
 public class King extends Piece {
-    public King(String color, int row, int col) {
+    public King(PieceColor color, int row, int col) {
         super(color, row, col);
         rank = Rank.KING;
     }
@@ -10,6 +10,15 @@ public class King extends Piece {
         int dr = Math.abs(toRow - fromRow);
         int dc = Math.abs(toCol - fromCol);
         //dr + dc > 0 makes sure it actually moves somewhere
+
+        // King cannot move directly into check
+        // This is stupid i think, might change
+        if(board.targetedSquares[toRow][toCol][PieceColor.valueOf(colorOpposite.toString()).ordinal()]){
+            return false;
+        }
+
+        // If the king is currently in check,
+
         return dr <= 1 && dc <= 1 && (dr + dc > 0) && isEmptyOrEnemy(board, toRow, toCol);
     }
 }
