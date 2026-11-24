@@ -1,5 +1,5 @@
 public class Pawn extends Piece {
-    public Pawn(String color, int row, int col) {
+    public Pawn(PieceColor color, int row, int col) {
         super(color, row, col);
         rank = Rank.PAWN;
     }
@@ -10,7 +10,7 @@ public class Pawn extends Piece {
         //Black moves down the board which is row +1
         int dir;
         int startRow;
-        if (color.equals("white")) {
+        if (color.equals(PieceColor.WHITE)) {
             dir = -1;
             startRow = 6;
         } else {

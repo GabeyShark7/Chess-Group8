@@ -5,7 +5,12 @@ import java.io.InputStream;
 public abstract class Piece {
     //When color is "white" the player is white
     //When color is "black" the player is black
-    protected String color;
+    public enum PieceColor{
+        WHITE,
+        BLACK
+    }
+    //protected String color;
+    protected PieceColor color;
     protected Image image;
     public enum Rank{
         PAWN,
@@ -22,7 +27,7 @@ public abstract class Piece {
     protected int col;
     public boolean[][] validMoves;
 
-    public Piece (String color, int row, int col) {
+    public Piece (PieceColor color, int row, int col) {
         this.color = color;
         this.row = row;
         this.col = col;
@@ -89,7 +94,7 @@ public abstract class Piece {
     }
 
     //Also pretty self explanatory
-    public String getColor() {
+    public PieceColor getColor() {
         return color;
     }
 
