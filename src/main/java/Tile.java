@@ -8,6 +8,7 @@ public class Tile extends StackPane {
     private final int col;
     private final Rectangle square;
     private final Color baseColor;
+    private final Board board;
     public enum TileColor{
         BASE,
         HIGHLIGHTED,
@@ -15,9 +16,10 @@ public class Tile extends StackPane {
     }
     public TileColor currentColor = TileColor.BASE;
 
-    public Tile(int row, int col, int size) {
+    public Tile(int row, int col, int size, Board board) {
         this.row = row;
         this.col = col;
+        this.board = board;
         square = new Rectangle(size, size);
         if ((row + col) % 2 == 0) {
             //Web is able to do hex code so lets keep the .web
@@ -52,10 +54,15 @@ public class Tile extends StackPane {
                 square.setFill(baseColor);
                 break;
             case TileColor.HIGHLIGHTED:
-                square.setFill(Color.web("440a0a"));
+                square.setFill(Color.web("#440a0a"));
                 break;
             case TileColor.VALID:
-                square.setFill(baseColor.interpolate(Color.YELLOW,0.3));
+                //Added this for just better vision and if we want to chnage highlight color for each in the future
+                if (board.getTurn().equals("white")) {
+                    square.setFill(baseColor.interpolate(Color.web("#333333"), 0.6));
+                } else {
+                    square.setFill(baseColor.interpolate(Color.web("#333333"), 0.6));
+                }
                 break;
             default:
                 break;

@@ -8,16 +8,16 @@ Changed Tile.setColor() to take an enum instead of a bool. adjusted all preexist
 
 When selecting a piece, valid moves are now highlighted.
 
-BUG: When piece row == col, valid squares in row aren't highlighted? I'll fix tmr.
+BUG: When piece row == col, valid squares in row aren't highlighted? I'll fix tmr. <--(Found the bug - "tiles[x][x]" on line 85 (Main.java) <--- Set it to tiles[x][y] - Gabe)
 
-# NTOES (Gabe):
-All the pieces can move now. Click a piece then click where you want it to go and it switches turns after. White goes first.
+# NOTES (Gabe):
+Mades a small bug fix.
 
-Fixed the white pawns being black.
+Added a wood texture and a side panel system. (Used a github repo i found to generate the wood texture using noise maps in python)
 
-Still gotta do check, checkmate, castling and all that stuff so the king can just get taken right now lol.
+Also added the ability to change highlighting next move based off whos turn it is.
 
-It'd be great if someone can do the highlighting a next possible move. Im done for the day.
+Have not added pawn promotion, castling, en passant, check or checkmate yet.
 
 # TO RUN:
 Windows (PowerShell or Command Prompt):

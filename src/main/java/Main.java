@@ -1,5 +1,3 @@
-/* We should def make it so when you click on a piece it shows you all the moves you can 
-make because that is so helpful and would make stuff easier to understand */
 
 // ./mvnw javafx:run; <-- Use this in terminal to compile and run using Maven
 
@@ -7,7 +5,7 @@ import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.layout.GridPane;
 import javafx.scene.input.MouseButton;
-import javafx.geometry.Insets;
+import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
 public class Main extends Application {
@@ -27,14 +25,13 @@ public class Main extends Application {
     public void start(Stage stage) {
         //Make the actual preset board pieces and grid
         GridPane grid = new GridPane();
-        //This sets a little padding for later use of showing knocked chess pieces and turn
-        grid.setPadding(new Insets(0, 200, 0, 0));
         Board board = new Board();
+        SidePanel side = new SidePanel(200, BOARD_SIZE * TILE);
 
         //Chess is an 8x8 grid
         for (int row = 0; row < BOARD_SIZE; row++) {
             for (int col = 0; col < BOARD_SIZE; col++) {
-                Tile tile = new Tile(row, col, TILE);
+                Tile tile = new Tile(row, col, TILE, board);
                 tiles[row][col] = tile;
 
                 //Draw the starting piece on this tile because tile handles the image now
@@ -57,6 +54,7 @@ public class Main extends Application {
                             //Redraw only the two tiles that changed
                             tiles[selR][selC].setPiece(null, TILE * IMAGE_SIZE_MULTIPLIER);
                             tiles[r][c].setPiece(board.getPiece(r, c), TILE * IMAGE_SIZE_MULTIPLIER);
+                            side.update(board);
                         }
                         // resets color of "valid" tiles
                         for (int x = 0; x < tiles.length; x++) {
@@ -84,7 +82,7 @@ public class Main extends Application {
                         for (int x = 0; x < tiles.length; x++) {
                             for (int y = 0; y < tiles[0].length; y++) {
                                 if(validMoves[x][y]){
-                                   if(tiles[x][x].currentColor != Tile.TileColor.HIGHLIGHTED){
+                                   if(tiles[x][y].currentColor != Tile.TileColor.HIGHLIGHTED){
                                         tiles[x][y].setColor(Tile.TileColor.VALID);
                                    }
                                 }
@@ -100,10 +98,16 @@ public class Main extends Application {
         }
 
         //JavaFXs version of setting the scene
-        stage.setScene(new Scene(grid, 880, 680));
+        BorderPane root = new BorderPane();
+        root.setCenter(grid);
+        root.setRight(side);
+        stage.setScene(new Scene(root, 880, 680));
         //We can name it something different but we should just stick to chess right now
         //Its kinda generic
         stage.setTitle("Chess");
+        //Things break when the window is adjusted so i looked it up and this is how you fix that
+        //by making the window non-reajustable
+        stage.setResizable(false);
         //Show everything
         stage.show();
     }
