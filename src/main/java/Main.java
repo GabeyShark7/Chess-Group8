@@ -2,6 +2,7 @@
 // ./mvnw javafx:run; <-- Use this in terminal to compile and run using Maven
 
 import javafx.application.Application;
+import javafx.scene.image.Image;
 import javafx.scene.Scene;
 import javafx.scene.layout.GridPane;
 import javafx.scene.input.MouseButton;
@@ -27,6 +28,7 @@ public class Main extends Application {
         GridPane grid = new GridPane();
         Board board = new Board();
         SidePanel side = new SidePanel(200, BOARD_SIZE * TILE);
+        side.update(board);
 
         //Chess is an 8x8 grid
         for (int row = 0; row < BOARD_SIZE; row++) {
@@ -55,6 +57,12 @@ public class Main extends Application {
                             tiles[selR][selC].setPiece(null, TILE * IMAGE_SIZE_MULTIPLIER);
                             tiles[r][c].setPiece(board.getPiece(r, c), TILE * IMAGE_SIZE_MULTIPLIER);
                             side.update(board);
+                            //Make glow for the pieces based off of the side
+                            for (int x = 0; x < BOARD_SIZE; x++) {
+                                for (int y = 0; y < BOARD_SIZE; y++) {
+                                    tiles[x][y].updateGlow();
+                                }
+                            }
                         }
                         // resets color of "valid" tiles
                         for (int x = 0; x < tiles.length; x++) {
@@ -105,6 +113,15 @@ public class Main extends Application {
         //We can name it something different but we should just stick to chess right now
         //Its kinda generic
         stage.setTitle("Chess");
+        //Title icon for Windows and Linux
+        stage.getIcons().add(new Image(getClass().getResourceAsStream("/images/icon.png")));
+        //Dock icon on macOS but skipped on platforms that dont support it
+        if (java.awt.Taskbar.isTaskbarSupported()) {
+            java.awt.Taskbar taskbar = java.awt.Taskbar.getTaskbar();
+            if (taskbar.isSupported(java.awt.Taskbar.Feature.ICON_IMAGE)) {
+                taskbar.setIconImage(java.awt.Toolkit.getDefaultToolkit().getImage(getClass().getResource("/images/icon.png")));
+            }
+        }
         //Things break when the window is adjusted so i looked it up and this is how you fix that
         //by making the window non-reajustable
         stage.setResizable(false);

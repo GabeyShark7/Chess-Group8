@@ -2,6 +2,7 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.image.ImageView;
+import javafx.scene.effect.DropShadow;
 
 public class Tile extends StackPane {
     private final int row;
@@ -15,6 +16,8 @@ public class Tile extends StackPane {
         VALID
     }
     public TileColor currentColor = TileColor.BASE;
+    private Piece piece;
+    private ImageView view;
 
     public Tile(int row, int col, int size, Board board) {
         this.row = row;
@@ -34,16 +37,18 @@ public class Tile extends StackPane {
 
     //Wipes whatever image was on this tile and draws the new piece or nothing if null
     public void setPiece(Piece piece, double imageSize) {
-        //setAll keeps only the colored square and removes the old image
+        this.piece = piece;
+        this.view = null;
         getChildren().setAll(square);
         if (piece != null && piece.getImage() != null) {
-            ImageView view = new ImageView(piece.getImage());
+            view = new ImageView(piece.getImage());
             view.setFitWidth(imageSize);
             view.setFitHeight(imageSize);
-            //Dont remove this it causes the image to look weird if we change the sizing wrong
             view.setPreserveRatio(true);
             getChildren().add(view);
         }
+        //Added this for glow around the image
+        updateGlow();
     }
 
     //Pick enum for color fill
@@ -58,7 +63,7 @@ public class Tile extends StackPane {
                 break;
             case TileColor.VALID:
                 //Added this for just better vision and if we want to chnage highlight color for each in the future
-                if (board.getTurn().equals("white")) {
+                if (board.getTurn() == Piece.PieceColor.WHITE) {
                     square.setFill(baseColor.interpolate(Color.web("#333333"), 0.6));
                 } else {
                     square.setFill(baseColor.interpolate(Color.web("#333333"), 0.6));
@@ -66,6 +71,18 @@ public class Tile extends StackPane {
                 break;
             default:
                 break;
+        }
+    }
+
+    //Glows the piece if its that colors turn
+    public void updateGlow() {
+        if (view == null) return;
+        if (piece.getColor() == board.getTurn()) {
+            DropShadow glow = new DropShadow(15, Color.web("#ff0000"));
+            glow.setSpread(0.3);
+            view.setEffect(glow);
+        } else {
+            view.setEffect(null);
         }
     }
 
