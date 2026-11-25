@@ -9,6 +9,8 @@ import javafx.scene.input.MouseButton;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
+import javafx.scene.media.*;
+
 public class Main extends Application {
     //Each row is a hard 8 count
     private static final int BOARD_SIZE = 8;
@@ -30,6 +32,9 @@ public class Main extends Application {
         SidePanel side = new SidePanel(200, BOARD_SIZE * TILE);
         side.update(board);
 
+        // For playing sounds
+        AudioPlayer sfx = new AudioPlayer();
+
         //Chess is an 8x8 grid
         for (int row = 0; row < BOARD_SIZE; row++) {
             for (int col = 0; col < BOARD_SIZE; col++) {
@@ -50,7 +55,16 @@ public class Main extends Application {
                     if (selR != -1) {
                         tiles[selR][selC].setColor(Tile.TileColor.BASE);
                         Piece selected = board.getPiece(selR, selC);
+
                         if (selected.canMove(board, selR, selC, r, c)) {
+
+                            // Plays sounds!
+                            if(board.getPiece(r, c) != null){
+                                sfx.playSound(AudioPlayer.Sounds.CAPTURE);
+                            } else {
+                                sfx.playSound(AudioPlayer.Sounds.MOVE);
+                            }
+
                             board.movePiece(selR, selC, r, c);
                             board.clearSelection();
                             //Redraw only the two tiles that changed
