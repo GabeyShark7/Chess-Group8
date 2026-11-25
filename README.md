@@ -3,7 +3,7 @@ A simple chess game for CSC-331 (Group #8)
 
 # NOTES (Aidan):
 
-Added Sounds.
+Added Sounds. 
 
 Added a new "dependency" to the pom.xml file. being javafx-media.
 
@@ -27,3 +27,7 @@ Windows (PowerShell or Command Prompt):
 
 Mac / Linux (or Git Bash on Windows):
 ./mvnw clean javafx:run
+
+
+
+test
