@@ -2,17 +2,15 @@
 A simple chess game for CSC-331 (Group #8)
 
 # NOTES (Aidan):
-Piece color is now an enum, code updated accordingly. (This was kinda needed for what I did)
 
-Implemented boolean[grid row][grid col][player color] array for checking what cells are being targeted currently by what player. For check and checkmate.
+Added Sounds.
 
-King cannot move itself into check. 
+Added a new "dependency" to the pom.xml file. being javafx-media.
 
-Discovered attacks are not implemented
+If I did it wrong and yall know, tell me because I have zero clue.
 
-Checkmate is not implemented
+When I was looking how to do that I saw that we should have a "module-info.java" file, that makes people require javafx before they run the program, instead of them not having it and it crashing.
 
-![readmesceenshot.png](readmesceenshot.png)
 
 # NOTES (Gabe):
 Mades a small bug fix.

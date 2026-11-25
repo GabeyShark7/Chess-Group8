@@ -26,7 +26,7 @@ public abstract class Piece {
         KING,
         NULL
     }
-    protected Rank rank;
+    protected Rank rank = Rank.NULL;
     protected int moveCount = 0;
     protected int row;
     protected int col;
