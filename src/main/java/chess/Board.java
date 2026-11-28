@@ -1,3 +1,5 @@
+package chess;
+
 public class Board {
     public int sideLength = 8;
     private Piece[][] squares = new Piece[sideLength][sideLength];
@@ -99,8 +101,8 @@ public class Board {
     }
 
     // Updates the targeted squares array.
-    // [][][Piece.PieceColor.WHITE] is squares white is targeting
-    // [][][Piece.PieceColor.BLACK] is squares black is targeting
+    // [][][chess.Piece.PieceColor.WHITE] is squares white is targeting
+    // [][][chess.Piece.PieceColor.BLACK] is squares black is targeting
     public void updateTargetedSquares(){
 
         targetedSquares = new boolean[sideLength][sideLength][Piece.PieceColor.values().length];

@@ -1,3 +1,5 @@
+package chess;
+
 import javafx.scene.media.AudioClip;
 import java.io.File;
 import java.nio.file.Path;

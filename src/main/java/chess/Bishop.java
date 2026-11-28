@@ -1,3 +1,5 @@
+package chess;
+
 public class Bishop extends Piece {
     public Bishop(PieceColor color, int row, int col) {
         super(color, row, col);

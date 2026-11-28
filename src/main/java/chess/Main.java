@@ -1,4 +1,4 @@
-
+package chess;
 // ./mvnw javafx:run; <-- Use this in terminal to compile and run using Maven
 
 import javafx.application.Application;
@@ -8,8 +8,6 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.input.MouseButton;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
-
-import javafx.scene.media.*;
 
 public class Main extends Application {
     //Each row is a hard 8 count

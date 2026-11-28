@@ -1,4 +1,4 @@
-//Dont delete these or the images wont work
+package chess;//Dont delete these or the images wont work
 import javafx.scene.image.Image;
 import java.io.InputStream;
 

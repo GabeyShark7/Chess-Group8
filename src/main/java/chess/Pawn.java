@@ -1,3 +1,5 @@
+package chess;
+
 public class Pawn extends Piece {
     public Pawn(PieceColor color, int row, int col) {
         super(color, row, col);

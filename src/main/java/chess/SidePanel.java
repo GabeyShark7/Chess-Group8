@@ -1,3 +1,5 @@
+package chess;
+
 import javafx.geometry.Insets;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;

@@ -39,7 +39,7 @@
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>0.0.8</version>
                 <configuration>
-                    <mainClass>Main</mainClass>
+                    <mainClass>chess/chess.Main</mainClass>
                     <options>
                         <option>--enable-native-access=javafx.graphics</option>
                     </options>
