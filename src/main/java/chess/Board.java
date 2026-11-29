@@ -11,6 +11,7 @@ public class Board {
     private int pieceCount = 32;
     public Piece[] pieceList = new Piece[pieceCount];
     private final List<Piece> captured = new ArrayList<>();
+    public int turnCount = 0;
 
 
     public Board() {
@@ -78,7 +79,11 @@ public class Board {
     private Piece.PieceColor turn = Piece.PieceColor.WHITE;
 
     public Piece.PieceColor getTurn() {
-        return turn;
+        if(turnCount%2==0){
+            return Piece.PieceColor.WHITE;
+        } else {
+            return Piece.PieceColor.BLACK;
+        }
     }
 
     //Unselects whatever was selected
@@ -104,7 +109,11 @@ public class Board {
         squares[toRow][toCol] = p;
         squares[fromRow][fromCol] = null;
         p.setPosition(toRow, toCol);
-        turn = turn.equals(Piece.PieceColor.WHITE) ? Piece.PieceColor.BLACK : Piece.PieceColor.WHITE;
+        //turn = turn.equals(Piece.PieceColor.WHITE) ? Piece.PieceColor.BLACK : Piece.PieceColor.WHITE;
+        turnCount++;
+        if (p.turnFirstMoved == -1){
+            p.turnFirstMoved = turnCount;
+        }
     }
 
     public int enPassant(int fromRow, int fromCol, int toRow, int toCol){
@@ -127,7 +136,11 @@ public class Board {
         squares[fromRow][fromCol] = null;
         squares[toRow - dir][toCol] = null;
         p.setPosition(toRow, toCol);
-        turn = turn.equals(Piece.PieceColor.WHITE) ? Piece.PieceColor.BLACK : Piece.PieceColor.WHITE;
+        //turn = turn.equals(Piece.PieceColor.WHITE) ? Piece.PieceColor.BLACK : Piece.PieceColor.WHITE;
+        turnCount++;
+        if (p.turnFirstMoved == -1){
+            p.turnFirstMoved = turnCount;
+        }
         return dir;
     }
 
@@ -159,7 +172,14 @@ public class Board {
         squares[toRow][toCol] = k;
         squares[fromRow][fromCol] = null;
         k.setPosition(toRow, toCol);
-        turn = turn.equals(Piece.PieceColor.WHITE) ? Piece.PieceColor.BLACK : Piece.PieceColor.WHITE;
+        //turn = turn.equals(Piece.PieceColor.WHITE) ? Piece.PieceColor.BLACK : Piece.PieceColor.WHITE;
+        if (k.turnFirstMoved == -1){
+            k.turnFirstMoved = turnCount;
+        }
+        if (r.turnFirstMoved == -1){
+            r.turnFirstMoved = turnCount;
+        }
+        turnCount++;
     }
 
     public boolean isInCheck(Piece.PieceColor color) {
