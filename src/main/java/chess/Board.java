@@ -18,6 +18,9 @@ public class Board {
         setup();
     }
 
+    /**
+    Creates chess pieces and places onto board in default chess configuration
+     */
     private void setup() {
         //This is like the sequence of chess's starting back row
         String backRow = "RNBQKBNR";
@@ -33,6 +36,38 @@ public class Board {
         }
     }
 
+    /**
+     * Returns Piece at specified location on board
+     * @param row   row of piece on board
+     * @param col   column of piece on baord
+     * @return Piece object at specified location on board
+     */
+    public Piece getPiece(int row, int col) {
+        return squares[row][col];
+    }
+
+    public int getSelectedRow() {
+        return selectedRow;
+    }
+    public int getSelectedCol() {
+        return selectedCol;
+    }
+
+    public Piece.PieceColor getTurn() {
+        if(turnCount%2==0){
+            return Piece.PieceColor.WHITE;
+        } else {
+            return Piece.PieceColor.BLACK;
+        }
+    }
+
+    /**
+     * Creates a Piece object and places it on the board
+     * @param type  Rank of piece to be created (Pawn, Knight, Queen, etc)
+     * @param color Color of piece (White or Black)
+     * @param row   Row of where piece will be placed
+     * @param col   Column of where piece will be placed
+     */
     private void makePiece(char type, Piece.PieceColor color, int row, int col) {
         Piece myPiece;
         switch (type) {
@@ -52,10 +87,6 @@ public class Board {
         }
     }
 
-    public Piece getPiece(int row, int col) {
-        return squares[row][col];
-    }
-
     //Returns true if (row, col) is now selected but false if it was deselected
     public boolean select(int row, int col) {
         if (row == selectedRow && col == selectedCol) {
@@ -68,33 +99,22 @@ public class Board {
         return true;
     }
 
-    public int getSelectedRow() {
-        return selectedRow;
-    }
-    public int getSelectedCol() {
-        return selectedCol;
-    }
-
-    //White always goes first in chess
-    private Piece.PieceColor turn = Piece.PieceColor.WHITE;
-
-    public Piece.PieceColor getTurn() {
-        if(turnCount%2==0){
-            return Piece.PieceColor.WHITE;
-        } else {
-            return Piece.PieceColor.BLACK;
-        }
-    }
-
     //Unselects whatever was selected
     public void clearSelection() {
         selectedRow = -1;
         selectedCol = -1;
     }
 
-    //Moves a piece and switches whose turn it is
-    //isLegalMove() must be checked BEFORE calling this
-    //Capturing just happens by overwriting whatever was on the target square
+    /**
+     * Overwrites one location on the board with data from another location,
+     * and replaces data in original location with null
+     * <p> isLegalMove() must be checked before calling this</p>
+     *
+     * @param fromRow   Row of data to be copied and removed
+     * @param fromCol   Column of data to be copied and removed
+     * @param toRow Row of data to be replaced
+     * @param toCol Column of data to be replaced
+     */
     public void movePiece(int fromRow, int fromCol, int toRow, int toCol) {
         Piece p = squares[fromRow][fromCol];
         Piece target = squares[toRow][toCol];
@@ -116,6 +136,16 @@ public class Board {
         }
     }
 
+    /**
+     * Moves and deletes pieces in accordance with the "en passant" move in chess
+     * <p> Similar to the function of movePiece(), but an additional board space will be cleared
+     * with no piece replacing it</p>
+     * @param fromRow   Row of data to be copied and removed
+     * @param fromCol   Column of data to be copied and removed
+     * @param toRow Row of data to be replaced
+     * @param toCol Column of data to be replaced
+     * @return Direction attribute of Pawn Piece, for redrawing tiles
+     */
     public int enPassant(int fromRow, int fromCol, int toRow, int toCol){
         Piece p = squares[fromRow][fromCol];
         int dir;

@@ -3,8 +3,6 @@ import javafx.scene.image.Image;
 import java.io.InputStream;
 
 public abstract class Piece {
-    //When color is "white" the player is white
-    //When color is "black" the player is black
     public enum PieceColor{
         WHITE,
         BLACK
@@ -14,9 +12,6 @@ public abstract class Piece {
         WHITE
     }
     //protected String color;
-    protected PieceColor color;
-    protected PieceColorOpposite colorOpposite;
-    protected Image image;
     public enum Rank{
         PAWN,
         KNIGHT,
@@ -26,18 +21,23 @@ public abstract class Piece {
         KING,
         NULL
     }
-    protected Rank rank = Rank.NULL;
-    protected int moveCount = 0;
-    protected int row;
-    protected int col;
     public enum MoveTypes{
         TRUE,
         FALSE,
         ENPASSANT,
         CASTLE,
-        CASLTEQUEENS
     }
+
+    protected PieceColor color;
+    protected PieceColorOpposite colorOpposite;
+    protected Rank rank = Rank.NULL;
     public MoveTypes[][] validMoves;
+
+    protected Image image;
+
+    protected int moveCount = 0;
+    protected int row;
+    protected int col;
     public int turnFirstMoved = -1;
 
     public Piece (PieceColor color, int row, int col) {
@@ -64,36 +64,6 @@ public abstract class Piece {
             //This will say the exact need path
             System.out.println("Missing image: " + path);
         }
-    } 
-
-    //Every piece type MUST write its own version of this
-    public abstract MoveTypes canMove(Board board, int fromRow, int fromCol, int toRow, int toCol);
-
-
-    // Shared helper and is true if the target square is empty or has an enemy
-    protected boolean isEmptyOrEnemy(Board board, int row, int col) {
-        Piece target = board.getPiece(row, col);
-        return target == null || !target.getColor().equals(color) ;
-    }
-
-    //This checks if a pathway is clear
-    //ONLY call this for straight or diagonal moves like a rook or bishop or queen
-    //Check the move shape FIRST with && or it will walk off the board and crash
-    //It only checks the squares in between not the end square but we can use isEmptyOrEnemy for that
-    protected boolean isPathClear(Board board, int fromRow, int fromCol, int toRow, int toCol) {
-        //Signum returns 1 for positive or -1 for negative or 0 for zero
-        int stepR = Integer.signum(toRow - fromRow);
-        int stepC = Integer.signum(toCol - fromCol);
-        int r = fromRow + stepR;
-        int c = fromCol + stepC;
-        while (r != toRow || c != toCol) {
-            if (board.getPiece(r, c) != null) {
-                return false;
-            }
-            r += stepR;
-            c += stepC;
-        }
-        return true;
     }
 
     //Whenever a piece moves this is what needs to be called
@@ -129,6 +99,41 @@ public abstract class Piece {
         return moveCount;
     }
 
+    public MoveTypes[][] getValidMoves(){
+        return validMoves;
+    }
+
+    //Every piece type MUST write its own version of this
+    public abstract MoveTypes canMove(Board board, int fromRow, int fromCol, int toRow, int toCol);
+
+
+    // Shared helper and is true if the target square is empty or has an enemy
+    protected boolean isEmptyOrEnemy(Board board, int row, int col) {
+        Piece target = board.getPiece(row, col);
+        return target == null || !target.getColor().equals(color) ;
+    }
+
+    //This checks if a pathway is clear
+    //ONLY call this for straight or diagonal moves like a rook or bishop or queen
+    //Check the move shape FIRST with && or it will walk off the board and crash
+    //It only checks the squares in between not the end square but we can use isEmptyOrEnemy for that
+    protected boolean isPathClear(Board board, int fromRow, int fromCol, int toRow, int toCol) {
+        //Signum returns 1 for positive or -1 for negative or 0 for zero
+        int stepR = Integer.signum(toRow - fromRow);
+        int stepC = Integer.signum(toCol - fromCol);
+        int r = fromRow + stepR;
+        int c = fromCol + stepC;
+        while (r != toRow || c != toCol) {
+            if (board.getPiece(r, c) != null) {
+                return false;
+            }
+            r += stepR;
+            c += stepC;
+        }
+        return true;
+    }
+
+
     public void checkMoves(Board board){
         int sideLength = board.sideLength;
         validMoves = new MoveTypes[sideLength][sideLength];
@@ -137,15 +142,6 @@ public abstract class Piece {
                 validMoves[boardRow][boardCol] = board.isLegalMove(row, col, boardRow, boardCol);
             }
         }
-    }
-
-    public MoveTypes[][] getValidMoves(){
-        return validMoves;
-    }
-
-
-    protected boolean preventDiscoveredAttack(Board board){
-        return false;
     }
 
     @Override
