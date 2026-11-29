@@ -1,6 +1,10 @@
 # Chess-Group8
 A simple chess game for CSC-331 (Group #8)
 
+# CURRENT LOOK
+
+<img width="1404" height="754" alt="image" src="https://github.com/user-attachments/assets/49a17a1e-fce8-4f43-996f-ee5a97625ead" />
+
 # NOTES (Aidan):
 
 Added Sounds. 
@@ -13,13 +17,12 @@ When I was looking how to do that I saw that we should have a "module-info.java"
 
 
 # NOTES (Gabe):
-Mades a small bug fix.
 
-Added a wood texture and a side panel system. (Used a github repo i found to generate the wood texture using noise maps in python)
+Edited the sounds to add some reverb to the samples.
 
-Also added the ability to change highlighting next move based off whos turn it is.
+Got check to run properly (King glows blue when in check)
 
-Have not added pawn promotion, castling, en passant, check or checkmate yet.
+Now pieces captured diplay on the baord.
 
 # TO RUN:
 Windows (PowerShell or Command Prompt):
@@ -27,7 +30,3 @@ Windows (PowerShell or Command Prompt):
 
 Mac / Linux (or Git Bash on Windows):
 ./mvnw clean javafx:run
-
-
-
-test
