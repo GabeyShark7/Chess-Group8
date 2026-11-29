@@ -52,21 +52,33 @@ public class Main extends Application {
                     //If something is already selected try to move it to the clicked tile
                     if (selR != -1) {
                         tiles[selR][selC].setColor(Tile.TileColor.BASE);
-                        
+
                         if (board.isLegalMove(selR, selC, r, c) != Piece.MoveTypes.FALSE) {
 
-                            // Plays sounds!
-                            if(board.getPiece(r, c) != null){
+                            if (board.isLegalMove(selR, selC, r, c) == Piece.MoveTypes.TRUE) {
+                                // Plays sounds!
+                                if (board.getPiece(r, c) != null) {
+                                    sfx.playSound(AudioPlayer.Sounds.CAPTURE);
+                                } else {
+                                    sfx.playSound(AudioPlayer.Sounds.MOVE);
+                                }
+
+                                board.movePiece(selR, selC, r, c);
+                                board.clearSelection();
+                                //Redraw only the two tiles that changed
+                                tiles[selR][selC].setPiece(null, TILE * IMAGE_SIZE_MULTIPLIER);
+                                tiles[r][c].setPiece(board.getPiece(r, c), TILE * IMAGE_SIZE_MULTIPLIER);
+                            } else if (board.isLegalMove(selR, selC, r, c) == Piece.MoveTypes.ENPASSANT){
                                 sfx.playSound(AudioPlayer.Sounds.CAPTURE);
-                            } else {
-                                sfx.playSound(AudioPlayer.Sounds.MOVE);
+                                int dir = board.enPassant(selR, selC, r, c);
+                                tiles[selR][selC].setPiece(null, TILE * IMAGE_SIZE_MULTIPLIER);
+                                tiles[r - dir][c].setPiece(null, TILE * IMAGE_SIZE_MULTIPLIER);
+                                tiles[r][c].setPiece(board.getPiece(r, c), TILE * IMAGE_SIZE_MULTIPLIER);
+                                board.clearSelection();
+                            } else if (board.isLegalMove(selR, selC, r, c) == Piece.MoveTypes.CASTLE){
+
                             }
 
-                            board.movePiece(selR, selC, r, c);
-                            board.clearSelection();
-                            //Redraw only the two tiles that changed
-                            tiles[selR][selC].setPiece(null, TILE * IMAGE_SIZE_MULTIPLIER);
-                            tiles[r][c].setPiece(board.getPiece(r, c), TILE * IMAGE_SIZE_MULTIPLIER);
                             side.update(board);
                             //Make glow for the pieces based off of the side
                             for (int x = 0; x < BOARD_SIZE; x++) {
@@ -79,15 +91,18 @@ public class Main extends Application {
 
                             boolean hasMoves = false;
                             checkMovesLoop:
-                            for(int i = 0; i < board.pieceList.length; i++){
-                                board.pieceList[i].checkMoves(board);
-                                Piece.MoveTypes[][] moves = board.pieceList[i].getValidMoves();
-                                if(board.pieceList[i].getColor() != board.getTurn()){
+                            for (int i = 0; i < board.pieceList.length; i++) {
+                                if(board.pieceList[i] == null){
                                     continue;
                                 }
-                                for(int x = 0; x < moves.length; x++){
-                                    for(int y = 0; y < moves[x].length; y++){
-                                        if(moves[x][y] != Piece.MoveTypes.FALSE){
+                                board.pieceList[i].checkMoves(board);
+                                Piece.MoveTypes[][] moves = board.pieceList[i].getValidMoves();
+                                if (board.pieceList[i].getColor() != board.getTurn()) {
+                                    continue;
+                                }
+                                for (int x = 0; x < moves.length; x++) {
+                                    for (int y = 0; y < moves[x].length; y++) {
+                                        if (moves[x][y] != Piece.MoveTypes.FALSE) {
                                             hasMoves = true;
                                             break checkMovesLoop;
                                         }
@@ -97,9 +112,9 @@ public class Main extends Application {
 
 
                             System.out.println(board.getTurn());
-                            if(!hasMoves){
+                            if (!hasMoves) {
                                 System.out.println("no moves!");
-                                if(board.isInCheck(board.getTurn())){
+                                if (board.isInCheck(board.getTurn())) {
                                     System.out.println("checkmate");
                                 } else {
                                     System.out.println("stalemate");

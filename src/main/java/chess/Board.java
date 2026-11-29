@@ -107,6 +107,45 @@ public class Board {
         turn = turn.equals(Piece.PieceColor.WHITE) ? Piece.PieceColor.BLACK : Piece.PieceColor.WHITE;
     }
 
+    public int enPassant(int fromRow, int fromCol, int toRow, int toCol){
+        Piece p = squares[fromRow][fromCol];
+        int dir;
+        if (p.getColor().equals(Piece.PieceColor.WHITE)) {
+            dir = -1;
+        } else {
+            dir = 1;
+        }
+        Piece target = squares[toRow - dir][toCol];
+        captured.add(target);
+        for (int i = 0; i < pieceList.length; i++) {
+            if (pieceList[i] == target) {
+                pieceList[i] = null;
+            }
+        }
+
+        squares[toRow][toCol] = p;
+        squares[fromRow][fromCol] = null;
+        squares[toRow - dir][toCol] = null;
+        p.setPosition(toRow, toCol);
+        turn = turn.equals(Piece.PieceColor.WHITE) ? Piece.PieceColor.BLACK : Piece.PieceColor.WHITE;
+        return dir;
+    }
+
+    public void promote(int row, int col, Piece.Rank promoteTo){
+        Piece p = this.getPiece(row,col);
+        Piece.PieceColor color = p.getColor();
+        for (int i = 0; i < pieceList.length; i++) {
+            if (pieceList[i] == p) {
+                pieceList[i] = null;
+            }
+        }
+        makePiece(promoteTo.toString().charAt(0), color, row, col);
+    }
+
+    public void castle(){
+
+    }
+
     public boolean isInCheck(Piece.PieceColor color) {
         //Find this colors king
         int kingR = -1, kingC = -1;
@@ -133,7 +172,7 @@ public class Board {
 
     public Piece.MoveTypes isLegalMove(int fromRow, int fromCol, int toRow, int toCol) {
         Piece p = squares[fromRow][fromCol];
-        if (p == null || p.canMove(this, fromRow, fromCol, toRow, toCol) != Piece.MoveTypes.TRUE) return Piece.MoveTypes.FALSE;
+        if (p == null || p.canMove(this, fromRow, fromCol, toRow, toCol) == Piece.MoveTypes.FALSE) return Piece.MoveTypes.FALSE;
 
         //Try the move
         Piece target = squares[toRow][toCol];
@@ -146,7 +185,7 @@ public class Board {
         squares[fromRow][fromCol] = p;
         squares[toRow][toCol] = target;
         if(safe){
-            return Piece.MoveTypes.TRUE;
+            return p.canMove(this, fromRow, fromCol, toRow, toCol);
         } else {
             return Piece.MoveTypes.FALSE;
         }
