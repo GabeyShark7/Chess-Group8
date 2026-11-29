@@ -4,12 +4,12 @@ import javafx.geometry.Insets;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
+import javafx.scene.layout.FlowPane;
+import javafx.scene.image.ImageView;
 
 public class SidePanel extends VBox {
-    //Top half
-    private final VBox blackSide = new VBox(7);
-    //Bottom half
-    private final VBox whiteSide = new VBox(7);
+    private final FlowPane blackSide = new FlowPane(6, 6);
+    private final FlowPane whiteSide = new FlowPane(6, 6);
 
     //Setting up the side panel system
     public SidePanel(int width, int height) {
@@ -36,5 +36,18 @@ public class SidePanel extends VBox {
     //Call after each move
     //This will be done in the future to add piece images to each panel side
     public void update(Board board) {
+        blackSide.getChildren().clear();
+        whiteSide.getChildren().clear();
+        for (Piece p : board.getCaptured()) {
+            ImageView icon = new ImageView(p.getImage());
+            icon.setFitWidth(32);
+            icon.setFitHeight(32);
+            icon.setPreserveRatio(true);
+            if (p.getColor() == Piece.PieceColor.BLACK) {
+                blackSide.getChildren().add(icon);
+            } else {
+                whiteSide.getChildren().add(icon);
+            }
+        }
     }
 }

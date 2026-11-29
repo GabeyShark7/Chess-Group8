@@ -1,4 +1,6 @@
 package chess;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Board {
     public int sideLength = 8;
@@ -8,7 +10,7 @@ public class Board {
     private int selectedCol = -1;
     private int pieceCount = 32;
     public Piece[] pieceList = new Piece[pieceCount];
-    public boolean[][][] targetedSquares = new boolean[sideLength][sideLength][Piece.PieceColor.values().length];
+    private final List<Piece> captured = new ArrayList<>();
 
 
     public Board() {
@@ -28,8 +30,6 @@ public class Board {
             makePiece('P',Piece.PieceColor.BLACK,1,col);
             makePiece('P',Piece.PieceColor.WHITE,6,col);
         }
-        //Rows 2-5 stay emtpy because thats how chess starts
-        updateTargetedSquares();
     }
 
     private void makePiece(char type, Piece.PieceColor color, int row, int col) {
@@ -88,62 +88,69 @@ public class Board {
     }
 
     //Moves a piece and switches whose turn it is
-    //canMove() must be checked BEFORE calling this
+    //isLegalMove() must be checked BEFORE calling this
     //Capturing just happens by overwriting whatever was on the target square
     public void movePiece(int fromRow, int fromCol, int toRow, int toCol) {
         Piece p = squares[fromRow][fromCol];
+        Piece target = squares[toRow][toCol];
+        if (target != null) {
+            captured.add(target);
+            for (int i = 0; i < pieceList.length; i++) {
+                if (pieceList[i] == target) {
+                    pieceList[i] = null;
+                }
+            }
+        }
         squares[toRow][toCol] = p;
         squares[fromRow][fromCol] = null;
         p.setPosition(toRow, toCol);
         turn = turn.equals(Piece.PieceColor.WHITE) ? Piece.PieceColor.BLACK : Piece.PieceColor.WHITE;
-        p.checkMoves(this);
-        updateTargetedSquares();
     }
 
-    // Updates the targeted squares array.
-    // [][][chess.Piece.PieceColor.WHITE] is squares white is targeting
-    // [][][chess.Piece.PieceColor.BLACK] is squares black is targeting
-    public void updateTargetedSquares(){
-
-        targetedSquares = new boolean[sideLength][sideLength][Piece.PieceColor.values().length];
-
-        for (int i = 0; i < pieceList.length; i++) {
-            Piece p = pieceList[i];
-            p.checkMoves(this);
-            boolean[][] validMoves = p.getValidMoves();
-            Piece.PieceColor color = p.getColor();
-
-            for(int x = 0; x < targetedSquares.length; x++){
-                for(int y = 0; y < targetedSquares[0].length; y++){
-                    if(!targetedSquares[x][y][color.ordinal()]){
-                        targetedSquares[x][y][color.ordinal()] = validMoves[x][y];
-                    }
+    public boolean isInCheck(Piece.PieceColor color) {
+        //Find this colors king
+        int kingR = -1, kingC = -1;
+        for (int r = 0; r < sideLength; r++) {
+            for (int c = 0; c < sideLength; c++) {
+                Piece p = squares[r][c];
+                if (p != null && p.getRank() == Piece.Rank.KING && p.getColor() == color) {
+                    kingR = r;
+                    kingC = c;
                 }
             }
         }
-
-        System.out.println(printTargetedSquares());
-    }
-
-    public String printTargetedSquares(){
-        String toPrint = "";
-        for(int x = 0; x < targetedSquares[0][0].length; x++){
-            toPrint += targetedSquares[0][0][x];
-            toPrint += "\n";
-            for (int row = 0; row < 8; row++) {
-                for (int col = 0; col < 8; col++) {
-                    boolean cell = targetedSquares[row][col][x];
-                    if(cell){
-                        toPrint += "+";
-                    } else {
-                        toPrint += "_";
-                    }
-                    toPrint += " ";
+        //If any enemy piece could move onto the kings square then its check
+        for (int r = 0; r < sideLength; r++) {
+            for (int c = 0; c < sideLength; c++) {
+                Piece p = squares[r][c];
+                if (p != null && p.getColor() != color && p.canMove(this, r, c, kingR, kingC)) {
+                    return true;
                 }
-                toPrint += "\n";
             }
         }
-        return toPrint;
+        return false;
+    }
+
+    public boolean isLegalMove(int fromRow, int fromCol, int toRow, int toCol) {
+        Piece p = squares[fromRow][fromCol];
+        if (p == null || !p.canMove(this, fromRow, fromCol, toRow, toCol)) return false;
+
+        //Try the move
+        Piece target = squares[toRow][toCol];
+        squares[toRow][toCol] = p;
+        squares[fromRow][fromCol] = null;
+
+        boolean safe = !isInCheck(p.getColor());
+
+        //Undo it
+        squares[fromRow][fromCol] = p;
+        squares[toRow][toCol] = target;
+        return safe;
+    }
+
+    //Retrieves the captured pieces
+    public List<Piece> getCaptured() {
+        return captured;
     }
 
     @Override

@@ -74,13 +74,25 @@ public class Tile extends StackPane {
             default:
                 break;
         }
+
+        //This was the best place to put it but basically jus makes the piece smaller when clicked
+        if (view != null) {
+            double scale = (color == TileColor.HIGHLIGHTED) ? 0.8 : 1.0;
+            view.setScaleX(scale);
+            view.setScaleY(scale);
+        }
     }
 
     //Glows the piece if its that colors turn
     public void updateGlow() {
         if (view == null) return;
         if (piece.getColor() == board.getTurn()) {
-            DropShadow glow = new DropShadow(15, Color.web("#ff0000"));
+            Color glowColor = Color.web("#ff0000");
+            //The King glows blue when it is in check
+            if (piece.getRank() == Piece.Rank.KING && board.isInCheck(piece.getColor())) {
+                glowColor = Color.web("#0066ff");
+            }
+            DropShadow glow = new DropShadow(15, glowColor);
             glow.setSpread(0.3);
             view.setEffect(glow);
         } else {

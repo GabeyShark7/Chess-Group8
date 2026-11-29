@@ -1,5 +1,5 @@
 package chess;
-// ./mvnw javafx:run; <-- Use this in terminal to compile and run using Maven
+// ./mvnw javafx:run; <-- Use this in terminal to compile and run using Maven IN THE WORKING "Chess" DIRECTORY
 
 import javafx.application.Application;
 import javafx.scene.image.Image;
@@ -52,9 +52,8 @@ public class Main extends Application {
                     //If something is already selected try to move it to the clicked tile
                     if (selR != -1) {
                         tiles[selR][selC].setColor(Tile.TileColor.BASE);
-                        Piece selected = board.getPiece(selR, selC);
-
-                        if (selected.canMove(board, selR, selC, r, c)) {
+                        
+                        if (board.isLegalMove(selR, selC, r, c)) {
 
                             // Plays sounds!
                             if(board.getPiece(r, c) != null){
