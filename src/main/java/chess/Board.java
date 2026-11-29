@@ -142,8 +142,24 @@ public class Board {
         makePiece(promoteTo.toString().charAt(0), color, row, col);
     }
 
-    public void castle(){
-
+    public void castle(int fromRow, int fromCol, int toRow, int toCol){
+        Piece k = squares[fromRow][fromCol];
+        Piece r;
+        if(toCol - fromCol > 0){
+            r = squares[fromRow][7];
+            squares[fromRow][7] = null;
+            squares[toRow][5] = r;
+            r.setPosition(toRow, 5);
+        } else {
+            r = squares[fromRow][0];
+            squares[fromRow][0] = null;
+            squares[toRow][3] = r;
+            r.setPosition(toRow, 3);
+        }
+        squares[toRow][toCol] = k;
+        squares[fromRow][fromCol] = null;
+        k.setPosition(toRow, toCol);
+        turn = turn.equals(Piece.PieceColor.WHITE) ? Piece.PieceColor.BLACK : Piece.PieceColor.WHITE;
     }
 
     public boolean isInCheck(Piece.PieceColor color) {

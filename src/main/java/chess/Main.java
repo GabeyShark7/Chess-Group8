@@ -76,7 +76,11 @@ public class Main extends Application {
                                 tiles[r][c].setPiece(board.getPiece(r, c), TILE * IMAGE_SIZE_MULTIPLIER);
                                 board.clearSelection();
                             } else if (board.isLegalMove(selR, selC, r, c) == Piece.MoveTypes.CASTLE){
-
+                                sfx.playSound(AudioPlayer.Sounds.CAPTURE);
+                                board.castle(selR, selC, r, c);
+                                for(int i = 0; i < tiles.length; i++){
+                                    tiles[selR][i].setPiece(board.getPiece(selR, i), TILE * IMAGE_SIZE_MULTIPLIER);
+                                }
                             }
 
                             side.update(board);
