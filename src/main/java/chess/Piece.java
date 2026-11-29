@@ -30,7 +30,14 @@ public abstract class Piece {
     protected int moveCount = 0;
     protected int row;
     protected int col;
-    public boolean[][] validMoves;
+    public enum MoveTypes{
+        TRUE,
+        FALSE,
+        ENPASSANT,
+        CASTLE,
+        CASLTEQUEENS
+    }
+    public MoveTypes[][] validMoves;
 
     public Piece (PieceColor color, int row, int col) {
         this.color = color;
@@ -59,7 +66,7 @@ public abstract class Piece {
     } 
 
     //Every piece type MUST write its own version of this
-    public abstract boolean canMove(Board board, int fromRow, int fromCol, int toRow, int toCol);
+    public abstract MoveTypes canMove(Board board, int fromRow, int fromCol, int toRow, int toCol);
 
 
     // Shared helper and is true if the target square is empty or has an enemy
@@ -123,7 +130,7 @@ public abstract class Piece {
 
     public void checkMoves(Board board){
         int sideLength = board.sideLength;
-        validMoves = new boolean[sideLength][sideLength];
+        validMoves = new MoveTypes[sideLength][sideLength];
         for (int boardRow = 0; boardRow < sideLength; boardRow++) {
             for (int boardCol = 0; boardCol < sideLength; boardCol++) {
                 validMoves[boardRow][boardCol] = board.isLegalMove(row, col, boardRow, boardCol);
@@ -131,9 +138,10 @@ public abstract class Piece {
         }
     }
 
-    public boolean[][] getValidMoves(){
+    public MoveTypes[][] getValidMoves(){
         return validMoves;
     }
+
 
     protected boolean preventDiscoveredAttack(Board board){
         return false;

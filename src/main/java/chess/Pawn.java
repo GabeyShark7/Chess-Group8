@@ -7,7 +7,7 @@ public class Pawn extends Piece {
     }
 
     @Override
-    public boolean canMove(Board board, int fromRow, int fromCol, int toRow, int toCol) {
+    public MoveTypes canMove(Board board, int fromRow, int fromCol, int toRow, int toCol) {
         //White moves up the board which is row -1
         //Black moves down the board which is row +1
         int dir;
@@ -29,24 +29,47 @@ public class Pawn extends Piece {
         if (board.getTurn() == color) {
             //Straight forward 1 so the target must be empty
             if (dc == 0 && dr == dir) {
-                return target == null;
+                boolean result = target == null;
+                if(result){
+                    return MoveTypes.TRUE;
+                } else {
+                    return MoveTypes.FALSE;
+                }
             }
 
             //Straight forward 2 only from the start row
             //Both squares must be empty
             if (dc == 0 && dr == 2 * dir && fromRow == startRow) {
-                return target == null && board.getPiece(fromRow + dir, fromCol) == null;
+                boolean result =  target == null && board.getPiece(fromRow + dir, fromCol) == null;
+                if(result){
+                    return MoveTypes.TRUE;
+                } else {
+                    return MoveTypes.FALSE;
+                }
             }
 
             //Diagonal 1 only if capturing an enemy
             if (dc == 1 && dr == dir) {
-                return target != null && !target.getColor().equals(color);
+                Piece target2 = board.getPiece(toRow - dir, toCol);
+
+                // en passant
+
+                if(target2 != null && !target2.getColor().equals(color) && target2.getRank() == Rank.PAWN && target2.getMoveCount() == 1){
+                    return MoveTypes.TRUE;
+                }
+
+                boolean result = target != null && !target.getColor().equals(color);
+                if(result){
+                    return MoveTypes.TRUE;
+                } else {
+                    return MoveTypes.FALSE;
+                }
             }
         } else {
             if (dc == 1 && dr == dir) {
-                return true;
+                return MoveTypes.TRUE;
             }
         }
-        return false;
+        return MoveTypes.FALSE;
     }
 }

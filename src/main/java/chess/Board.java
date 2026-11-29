@@ -123,7 +123,7 @@ public class Board {
         for (int r = 0; r < sideLength; r++) {
             for (int c = 0; c < sideLength; c++) {
                 Piece p = squares[r][c];
-                if (p != null && p.getColor() != color && p.canMove(this, r, c, kingR, kingC)) {
+                if (p != null && p.getColor() != color && p.canMove(this, r, c, kingR, kingC) == Piece.MoveTypes.TRUE) {
                     return true;
                 }
             }
@@ -131,9 +131,9 @@ public class Board {
         return false;
     }
 
-    public boolean isLegalMove(int fromRow, int fromCol, int toRow, int toCol) {
+    public Piece.MoveTypes isLegalMove(int fromRow, int fromCol, int toRow, int toCol) {
         Piece p = squares[fromRow][fromCol];
-        if (p == null || !p.canMove(this, fromRow, fromCol, toRow, toCol)) return false;
+        if (p == null || p.canMove(this, fromRow, fromCol, toRow, toCol) != Piece.MoveTypes.TRUE) return Piece.MoveTypes.FALSE;
 
         //Try the move
         Piece target = squares[toRow][toCol];
@@ -145,7 +145,11 @@ public class Board {
         //Undo it
         squares[fromRow][fromCol] = p;
         squares[toRow][toCol] = target;
-        return safe;
+        if(safe){
+            return Piece.MoveTypes.TRUE;
+        } else {
+            return Piece.MoveTypes.FALSE;
+        }
     }
 
     //Retrieves the captured pieces

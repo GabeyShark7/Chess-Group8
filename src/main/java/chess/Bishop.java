@@ -8,10 +8,15 @@ public class Bishop extends Piece {
 
     //Bishops go diagonal so rows and cols change by the same amount
     @Override
-    public boolean canMove(Board board, int fromRow, int fromCol, int toRow, int toCol) {
+    public MoveTypes canMove(Board board, int fromRow, int fromCol, int toRow, int toCol) {
         int dr = Math.abs(toRow - fromRow);
         int dc = Math.abs(toCol - fromCol);
         boolean diagonal = dr == dc && dr > 0;
-        return diagonal && isPathClear(board, fromRow, fromCol, toRow, toCol) && isEmptyOrEnemy(board, toRow, toCol);
+        boolean result = diagonal && isPathClear(board, fromRow, fromCol, toRow, toCol) && isEmptyOrEnemy(board, toRow, toCol);
+        if(result){
+            return MoveTypes.TRUE;
+        } else {
+            return MoveTypes.FALSE;
+        }
     }
 }

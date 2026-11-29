@@ -53,7 +53,7 @@ public class Main extends Application {
                     if (selR != -1) {
                         tiles[selR][selC].setColor(Tile.TileColor.BASE);
                         
-                        if (board.isLegalMove(selR, selC, r, c)) {
+                        if (board.isLegalMove(selR, selC, r, c) != Piece.MoveTypes.FALSE) {
 
                             // Plays sounds!
                             if(board.getPiece(r, c) != null){
@@ -74,7 +74,41 @@ public class Main extends Application {
                                     tiles[x][y].updateGlow();
                                 }
                             }
+
+                            // add check and checkmate and such here!
+
+                            boolean hasMoves = false;
+                            checkMovesLoop:
+                            for(int i = 0; i < board.pieceList.length; i++){
+                                board.pieceList[i].checkMoves(board);
+                                Piece.MoveTypes[][] moves = board.pieceList[i].getValidMoves();
+                                if(board.pieceList[i].getColor() != board.getTurn()){
+                                    continue;
+                                }
+                                for(int x = 0; x < moves.length; x++){
+                                    for(int y = 0; y < moves[x].length; y++){
+                                        if(moves[x][y] != Piece.MoveTypes.FALSE){
+                                            hasMoves = true;
+                                            break checkMovesLoop;
+                                        }
+                                    }
+                                }
+                            }
+
+
+                            System.out.println(board.getTurn());
+                            if(!hasMoves){
+                                System.out.println("no moves!");
+                                if(board.isInCheck(board.getTurn())){
+                                    System.out.println("checkmate");
+                                } else {
+                                    System.out.println("stalemate");
+                                }
+                            } else {
+                                System.out.println("has moves!");
+                            }
                         }
+
                         // resets color of "valid" tiles
                         for (int x = 0; x < tiles.length; x++) {
                             for (int y = 0; y < tiles[0].length; y++) {
@@ -97,10 +131,10 @@ public class Main extends Application {
 
                         // sets color of all "valid" tiles, basically where the piece can move
                         clicked.checkMoves(board);
-                        boolean[][] validMoves = clicked.getValidMoves();
+                        Piece.MoveTypes[][] validMoves = clicked.getValidMoves();
                         for (int x = 0; x < tiles.length; x++) {
                             for (int y = 0; y < tiles[0].length; y++) {
-                                if(validMoves[x][y]){
+                                if(validMoves[x][y] != Piece.MoveTypes.FALSE){
                                    if(tiles[x][y].currentColor != Tile.TileColor.HIGHLIGHTED){
                                         tiles[x][y].setColor(Tile.TileColor.VALID);
                                    }
