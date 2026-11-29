@@ -38,6 +38,7 @@ public abstract class Piece {
         CASLTEQUEENS
     }
     public MoveTypes[][] validMoves;
+    public int turnFirstMoved = -1;
 
     public Piece (PieceColor color, int row, int col) {
         this.color = color;

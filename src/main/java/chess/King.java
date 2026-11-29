@@ -17,7 +17,7 @@ public class King extends Piece {
         boolean result = dr <= 1 && dc <= 1 && (dr + dc > 0) && isEmptyOrEnemy(board, toRow, toCol);
 
         // to the right castle
-        if(moveCount == 0){
+        /* if(moveCount == 0){
             if(board.getPiece(toRow,7) != null) {
                 if (toCol - fromCol == 2 && isPathClear(board, fromRow, fromCol, toRow, 7)
                         && board.getPiece(toRow, 7).getRank() == Rank.ROOK
@@ -32,6 +32,25 @@ public class King extends Piece {
                     return MoveTypes.CASTLE;
                 }
             }
+        } */
+        boolean straight = (dr == 0) != (dc == 0);
+        if(moveCount == 0){
+            if(toCol - fromCol == 2) {
+                Piece r = board.getPiece(fromRow, 7);
+                if (r != null && r.getMoveCount() == 0 && r.getColor() == this.color) {
+                    if (straight && isPathClear(board, fromRow, fromCol, toRow, 7)) {
+                        return MoveTypes.CASTLE;
+                    }
+                }
+            } else if (toCol - fromCol == -2){
+                Piece r = board.getPiece(fromRow, 0);
+                if (r != null && r.getMoveCount() == 0 && r.getColor() == this.color) {
+                    if (straight && isPathClear(board, fromRow, fromCol, toRow, 0)) {
+                        return MoveTypes.CASTLE;
+                    }
+                }
+            }
+
         }
 
         if(result){
