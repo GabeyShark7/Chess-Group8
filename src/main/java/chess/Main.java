@@ -57,9 +57,10 @@ public class Main extends Application {
                     if (selR != -1) {
                         tiles[selR][selC].setColor(Tile.TileColor.BASE);
 
-                        if (board.isLegalMove(selR, selC, r, c) != Piece.MoveTypes.FALSE) {
+                        Piece.MoveTypes moveType = board.isLegalMove(selR, selC, r, c);
+                        if (moveType != Piece.MoveTypes.FALSE) {
 
-                            if (board.isLegalMove(selR, selC, r, c) == Piece.MoveTypes.TRUE) {
+                            if (moveType == Piece.MoveTypes.TRUE) {
                                 // Plays sounds!
                                 if (board.getPiece(r, c) != null) {
                                     sfx.playSound(AudioPlayer.Sounds.CAPTURE);
@@ -84,16 +85,17 @@ public class Main extends Application {
                                         afterMove(board, side);
                                     });
                                 }
-                            } else if (board.isLegalMove(selR, selC, r, c) == Piece.MoveTypes.ENPASSANT){
+                            } else if (moveType == Piece.MoveTypes.ENPASSANT) {
                                 sfx.playSound(AudioPlayer.Sounds.CAPTURE);
                                 int dir = board.enPassant(selR, selC, r, c);
                                 tiles[selR][selC].setPiece(null, TILE * IMAGE_SIZE_MULTIPLIER);
                                 tiles[r - dir][c].setPiece(null, TILE * IMAGE_SIZE_MULTIPLIER);
                                 tiles[r][c].setPiece(board.getPiece(r, c), TILE * IMAGE_SIZE_MULTIPLIER);
                                 board.clearSelection();
-                            } else if (board.isLegalMove(selR, selC, r, c) == Piece.MoveTypes.CASTLE){
-                                sfx.playSound(AudioPlayer.Sounds.CAPTURE);
+                            } else if (moveType == Piece.MoveTypes.CASTLE) {
+                                sfx.playSound(AudioPlayer.Sounds.MOVE);
                                 board.castle(selR, selC, r, c);
+                                board.clearSelection();
                                 for(int i = 0; i < tiles.length; i++){
                                     tiles[selR][i].setPiece(board.getPiece(selR, i), TILE * IMAGE_SIZE_MULTIPLIER);
                                 }
@@ -176,7 +178,6 @@ public class Main extends Application {
             }
         }
 
-        // add check and checkmate and such here!
 
         boolean hasMoves = false;
         checkMovesLoop:

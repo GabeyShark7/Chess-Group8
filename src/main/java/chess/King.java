@@ -6,7 +6,7 @@ public class King extends Piece {
         rank = Rank.KING;
     }
 
-    //chess.King moves one square in any direction and castling can come later
+    //King moves one square in any direction or two squares when castling
     @Override
     public MoveTypes canMove(Board board, int fromRow, int fromCol, int toRow, int toCol) {
         int dr = Math.abs(toRow - fromRow);

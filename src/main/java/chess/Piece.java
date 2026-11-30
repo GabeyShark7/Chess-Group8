@@ -7,11 +7,6 @@ public abstract class Piece {
         WHITE,
         BLACK
     }
-    protected enum PieceColorOpposite{
-        BLACK,
-        WHITE
-    }
-    //protected String color;
     public enum Rank{
         PAWN,
         KNIGHT,
@@ -29,7 +24,6 @@ public abstract class Piece {
     }
 
     protected PieceColor color;
-    protected PieceColorOpposite colorOpposite;
     protected Rank rank = Rank.NULL;
     public MoveTypes[][] validMoves;
 
@@ -44,7 +38,6 @@ public abstract class Piece {
         this.color = color;
         this.row = row;
         this.col = col;
-        this.colorOpposite = PieceColorOpposite.values()[color.ordinal()];
         setImage();
     }
 
@@ -54,7 +47,7 @@ public abstract class Piece {
         So look carefully when naming an image if you make a new one*/
         String name = getClass().getSimpleName().toLowerCase();
         //Images must be named like this and in this path in order to display properly
-        String path = "/images/" + name + "_" + color + ".png";
+        String path = "/images/" + name + "_" + color.toString().toLowerCase() + ".png";
 
         //Read the image files raw bytes
         InputStream stream = getClass().getResourceAsStream(path);
@@ -85,14 +78,6 @@ public abstract class Piece {
 
     public Rank getRank(){
         return rank;
-    }
-
-    public int getRow(){
-        return row;
-    }
-
-    public int getCol(){
-        return col;
     }
 
     public int getMoveCount(){
@@ -143,22 +128,4 @@ public abstract class Piece {
             }
         }
     }
-
-    @Override
-    public String toString(){
-        if(rank != null){
-            switch(rank) {
-                case PAWN: return "P";
-                case KNIGHT: return "N";
-                case BISHOP: return "B";
-                case ROOK: return "R";
-                case QUEEN: return "Q";
-                case KING: return "K";
-                default: return "_";
-            }
-        } else {
-            return "_";
-        }
-    }
-
 }

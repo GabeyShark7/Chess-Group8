@@ -54,7 +54,7 @@ public class Pawn extends Piece {
 
                 // en passant
 
-                if(target2 != null && !target2.getColor().equals(color) && target2.getRank() == Rank.PAWN && target2.getMoveCount() == 1){
+                if(target2 != null && !target2.getColor().equals(color) && target2.getRank() == Rank.PAWN && target2.getMoveCount() == 1 && fromRow == startRow + 3 * dir){
                     if(board.turnCount - target2.turnFirstMoved <= 1){
                         return MoveTypes.ENPASSANT;
                     }

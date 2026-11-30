@@ -138,7 +138,6 @@ public class Board {
         squares[toRow][toCol] = p;
         squares[fromRow][fromCol] = null;
         p.setPosition(toRow, toCol);
-        //turn = turn.equals(Piece.PieceColor.WHITE) ? Piece.PieceColor.BLACK : Piece.PieceColor.WHITE;
         turnCount++;
         if (p.turnFirstMoved == -1){
             p.turnFirstMoved = turnCount;
@@ -175,7 +174,6 @@ public class Board {
         squares[fromRow][fromCol] = null;
         squares[toRow - dir][toCol] = null;
         p.setPosition(toRow, toCol);
-        //turn = turn.equals(Piece.PieceColor.WHITE) ? Piece.PieceColor.BLACK : Piece.PieceColor.WHITE;
         turnCount++;
         if (p.turnFirstMoved == -1){
             p.turnFirstMoved = turnCount;
@@ -216,7 +214,6 @@ public class Board {
         squares[toRow][toCol] = k;
         squares[fromRow][fromCol] = null;
         k.setPosition(toRow, toCol);
-        //turn = turn.equals(Piece.PieceColor.WHITE) ? Piece.PieceColor.BLACK : Piece.PieceColor.WHITE;
         if (k.turnFirstMoved == -1){
             k.turnFirstMoved = turnCount;
         }
@@ -252,7 +249,34 @@ public class Board {
 
     public Piece.MoveTypes isLegalMove(int fromRow, int fromCol, int toRow, int toCol) {
         Piece p = squares[fromRow][fromCol];
-        if (p == null || p.canMove(this, fromRow, fromCol, toRow, toCol) == Piece.MoveTypes.FALSE) return Piece.MoveTypes.FALSE;
+        //No piece here so there is nothing to move
+        if (p == null) return Piece.MoveTypes.FALSE;
+
+        //Ask the piece what kind of move this is
+        //We save it so we only have to ask once
+        Piece.MoveTypes type = p.canMove(this, fromRow, fromCol, toRow, toCol);
+        if (type == Piece.MoveTypes.FALSE) return Piece.MoveTypes.FALSE;
+
+        //Castling has extra rules
+        if (type == Piece.MoveTypes.CASTLE) {
+            //You can not castle while in check
+            if (isInCheck(p.getColor())) return Piece.MoveTypes.FALSE;
+
+            //This is the square the king passes over
+            int midCol = fromCol + Integer.signum(toCol - fromCol);
+
+            //Move the king to the middle square for a second
+            squares[fromRow][midCol] = p;
+            squares[fromRow][fromCol] = null;
+            //Check if the king is safe there
+            boolean midSafe = !isInCheck(p.getColor());
+            //Put the king back
+            squares[fromRow][fromCol] = p;
+            squares[fromRow][midCol] = null;
+
+            //The king can not pass through check
+            if (!midSafe) return Piece.MoveTypes.FALSE;
+        }
 
         //Try the move
         Piece target = squares[toRow][toCol];
@@ -265,7 +289,7 @@ public class Board {
         squares[fromRow][fromCol] = p;
         squares[toRow][toCol] = target;
         if(safe){
-            return p.canMove(this, fromRow, fromCol, toRow, toCol);
+            return type;
         } else {
             return Piece.MoveTypes.FALSE;
         }
@@ -274,23 +298,5 @@ public class Board {
     //Retrieves the captured pieces
     public List<Piece> getCaptured() {
         return captured;
-    }
-
-    @Override
-    public String toString(){
-        String toPrint = "";
-        for (int row = 0; row < 8; row++) {
-            for (int col = 0; col < 8; col++) {
-                Piece cell = squares[row][col];
-                if(cell != null){
-                    toPrint += cell;
-                } else {
-                    toPrint += "_";
-                }
-                toPrint += " ";
-            }
-            toPrint += "\n";
-        }
-        return toPrint;
     }
 }

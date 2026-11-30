@@ -18,11 +18,11 @@ When I was looking how to do that I saw that we should have a "module-info.java"
 
 # NOTES (Gabe):
 
-Edited the sounds to add some reverb to the samples.
+Added pawn promotion (pick the piece in the side panel)
 
-Got check to run properly (King glows blue when in check)
+Added checkmate / stalemate screen with a New Game button
 
-Now pieces captured diplay on the baord.
+Fixed castling through check and an en passant bug
 
 # TO RUN:
 Windows (PowerShell or Command Prompt):

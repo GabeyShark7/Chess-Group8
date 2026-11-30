@@ -64,7 +64,6 @@ public class SidePanel extends VBox {
             icon.setFitHeight(56);
             icon.setPreserveRatio(true);
             icon.setCursor(Cursor.HAND);
-            icon.setOnMouseEntered(e -> icon.setScaleX(1.15));
             icon.setOnMouseEntered(e -> { icon.setScaleX(1.15); icon.setScaleY(1.15); });
             icon.setOnMouseExited(e -> { icon.setScaleX(1.0); icon.setScaleY(1.0); });
             icon.setOnMouseClicked(e -> onPick.accept(option.getRank()));
@@ -81,7 +80,7 @@ public class SidePanel extends VBox {
         getChildren().set(1, promoBox);
     }
 
-    //Puts the divider line back
+    //Shows the game over message and a New Game button
     public void showGameOver(String message, Runnable onNewGame) {
         Label title = new Label(message);
         title.setStyle("-fx-text-fill: #f3e2c3; -fx-font-size: 13px; -fx-font-weight: bold;");
@@ -102,12 +101,12 @@ public class SidePanel extends VBox {
         getChildren().set(1, box);
     }
 
+    //Puts the divider line back
     public void hidePromotion() {
         getChildren().set(1, line);
     }
 
     //Call after each move
-    //This will be done in the future to add piece images to each panel side
     public void update(Board board) {
         blackSide.getChildren().clear();
         whiteSide.getChildren().clear();

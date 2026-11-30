@@ -64,12 +64,7 @@ public class Tile extends StackPane {
                 square.setFill(Color.web("#440a0a"));
                 break;
             case TileColor.VALID:
-                //Added this for just better vision and if we want to chnage highlight color for each in the future
-                if (board.getTurn() == Piece.PieceColor.WHITE) {
-                    square.setFill(baseColor.interpolate(Color.web("#333333"), 0.6));
-                } else {
-                    square.setFill(baseColor.interpolate(Color.web("#333333"), 0.6));
-                }
+                square.setFill(baseColor.interpolate(Color.web("#333333"), 0.6));
                 break;
             default:
                 break;
