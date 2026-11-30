@@ -17,6 +17,8 @@ public class Main extends Application {
     //This is easier to understand than a random factor
     private static final double IMAGE_SIZE_MULTIPLIER = 0.8;
     private Tile[][] tiles = new Tile[BOARD_SIZE][BOARD_SIZE];
+    private boolean promoting = false;
+    private boolean gameOver = false;
 
     public static void main(String[] args) {
         launch(args);
@@ -44,6 +46,8 @@ public class Main extends Application {
 
                 tile.setOnMouseClicked(e -> {
                     if (e.getButton() != MouseButton.PRIMARY) return;
+                    if (promoting) return;
+                    if (gameOver) return;
                     int r = tile.getRow();
                     int c = tile.getCol();
                     int selR = board.getSelectedRow();
@@ -68,6 +72,18 @@ public class Main extends Application {
                                 //Redraw only the two tiles that changed
                                 tiles[selR][selC].setPiece(null, TILE * IMAGE_SIZE_MULTIPLIER);
                                 tiles[r][c].setPiece(board.getPiece(r, c), TILE * IMAGE_SIZE_MULTIPLIER);
+
+                                Piece moved = board.getPiece(r, c);
+                                if (moved.getRank() == Piece.Rank.PAWN && (r == 0 || r == 7)) {
+                                    promoting = true;
+                                    side.showPromotion(moved.getColor(), rank -> {
+                                        board.promote(r, c, rank);
+                                        tiles[r][c].setPiece(board.getPiece(r, c), TILE * IMAGE_SIZE_MULTIPLIER);
+                                        side.hidePromotion();
+                                        promoting = false;
+                                        afterMove(board, side);
+                                    });
+                                }
                             } else if (board.isLegalMove(selR, selC, r, c) == Piece.MoveTypes.ENPASSANT){
                                 sfx.playSound(AudioPlayer.Sounds.CAPTURE);
                                 int dir = board.enPassant(selR, selC, r, c);
@@ -83,49 +99,7 @@ public class Main extends Application {
                                 }
                             }
 
-                            side.update(board);
-                            //Make glow for the pieces based off of the side
-                            for (int x = 0; x < BOARD_SIZE; x++) {
-                                for (int y = 0; y < BOARD_SIZE; y++) {
-                                    tiles[x][y].updateGlow();
-                                }
-                            }
-
-                            // add check and checkmate and such here!
-
-                            boolean hasMoves = false;
-                            checkMovesLoop:
-                            for (int i = 0; i < board.pieceList.length; i++) {
-                                if(board.pieceList[i] == null){
-                                    continue;
-                                }
-                                board.pieceList[i].checkMoves(board);
-                                Piece.MoveTypes[][] moves = board.pieceList[i].getValidMoves();
-                                if (board.pieceList[i].getColor() != board.getTurn()) {
-                                    continue;
-                                }
-                                for (int x = 0; x < moves.length; x++) {
-                                    for (int y = 0; y < moves[x].length; y++) {
-                                        if (moves[x][y] != Piece.MoveTypes.FALSE) {
-                                            hasMoves = true;
-                                            break checkMovesLoop;
-                                        }
-                                    }
-                                }
-                            }
-
-
-                            System.out.println(board.getTurn());
-                            if (!hasMoves) {
-                                System.out.println("no moves!");
-                                if (board.isInCheck(board.getTurn())) {
-                                    System.out.println("checkmate");
-                                } else {
-                                    System.out.println("stalemate");
-                                }
-                            } else {
-                                System.out.println("has moves!");
-                            }
+                            if (!promoting) afterMove(board, side);
                         }
 
                         // resets color of "valid" tiles
@@ -186,10 +160,68 @@ public class Main extends Application {
                 taskbar.setIconImage(java.awt.Toolkit.getDefaultToolkit().getImage(getClass().getResource("/images/icon.png")));
             }
         }
-        //Things break when the window is adjusted so i looked it up and this is how you fix that
+        //Things break when the window is adjusted so i looked it up and this is a way to fix that
         //by making the window non-reajustable
         stage.setResizable(false);
         //Show everything
         stage.show();
+    }
+
+    private void afterMove(Board board, SidePanel side) {
+        side.update(board);
+        //Make glow for the pieces based off of the side
+        for (int x = 0; x < BOARD_SIZE; x++) {
+            for (int y = 0; y < BOARD_SIZE; y++) {
+                tiles[x][y].updateGlow();
+            }
+        }
+
+        // add check and checkmate and such here!
+
+        boolean hasMoves = false;
+        checkMovesLoop:
+        for (int i = 0; i < board.pieceList.length; i++) {
+            if(board.pieceList[i] == null){
+                continue;
+            }
+            board.pieceList[i].checkMoves(board);
+            Piece.MoveTypes[][] moves = board.pieceList[i].getValidMoves();
+            if (board.pieceList[i].getColor() != board.getTurn()) {
+                continue;
+            }
+            for (int x = 0; x < moves.length; x++) {
+                for (int y = 0; y < moves[x].length; y++) {
+                    if (moves[x][y] != Piece.MoveTypes.FALSE) {
+                        hasMoves = true;
+                        break checkMovesLoop;
+                    }
+                }
+            }
+        }
+
+
+        if (!hasMoves) {
+            gameOver = true;
+            String message;
+            if (board.isInCheck(board.getTurn())) {
+                String winner = board.getTurn() == Piece.PieceColor.WHITE ? "Black" : "White";
+                message = "Checkmate! " + winner + " wins";
+            } else {
+                message = "Stalemate";
+            }
+            side.showGameOver(message, () -> {
+                board.reset();
+                for (int x = 0; x < BOARD_SIZE; x++) {
+                    for (int y = 0; y < BOARD_SIZE; y++) {
+                        tiles[x][y].setPiece(board.getPiece(x, y), TILE * IMAGE_SIZE_MULTIPLIER);
+                        tiles[x][y].setColor(Tile.TileColor.BASE);
+                        tiles[x][y].updateGlow();
+                    }
+                }
+                side.update(board);
+                side.hidePromotion();
+                gameOver = false;
+            });
+        }
     }
 }

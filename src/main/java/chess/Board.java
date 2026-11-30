@@ -36,6 +36,15 @@ public class Board {
         }
     }
 
+    public void reset() {
+        squares = new Piece[sideLength][sideLength];
+        pieceList = new Piece[pieceCount];
+        captured.clear();
+        turnCount = 0;
+        clearSelection();
+        setup();
+    }
+
     /**
      * Returns Piece at specified location on board
      * @param row   row of piece on board
@@ -175,14 +184,19 @@ public class Board {
     }
 
     public void promote(int row, int col, Piece.Rank promoteTo){
-        Piece p = this.getPiece(row,col);
+        Piece p = getPiece(row, col);
         Piece.PieceColor color = p.getColor();
         for (int i = 0; i < pieceList.length; i++) {
-            if (pieceList[i] == p) {
-                pieceList[i] = null;
-            }
+            if (pieceList[i] == p) pieceList[i] = null;
         }
-        makePiece(promoteTo.toString().charAt(0), color, row, col);
+        char type;
+        switch (promoteTo) {
+            case ROOK:   type = 'R'; break;
+            case BISHOP: type = 'B'; break;
+            case KNIGHT: type = 'N'; break;
+            default:     type = 'Q'; break;
+        }
+        makePiece(type, color, row, col);
     }
 
     public void castle(int fromRow, int fromCol, int toRow, int toCol){
