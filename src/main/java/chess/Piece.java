@@ -34,6 +34,12 @@ public abstract class Piece {
     protected int col;
     public int turnFirstMoved = -1;
 
+    /**
+     * Initializes a Piece object
+     * @param color Color of the piece, either WHITE or BLACK
+     * @param row   row the piece is placed on
+     * @param col   column the piece is placed on
+     */
     public Piece (PieceColor color, int row, int col) {
         this.color = color;
         this.row = row;
@@ -41,7 +47,9 @@ public abstract class Piece {
         setImage();
     }
 
-    //So each piece will be able to set an image extended from the piece class
+    /**
+     * So each piece will be able to set an image extended from the piece class
+     */
     protected void setImage() {
         /*This basically translates the class name to match the naming of the image
         So look carefully when naming an image if you make a new one*/
@@ -59,19 +67,24 @@ public abstract class Piece {
         }
     }
 
-    //Whenever a piece moves this is what needs to be called
+    /**
+     * Whenever a piece moves this is what needs to be called
+     * You aren't actually setting the position of the piece (on the board)
+     * You are setting the pieces memory of where it is on the board.
+     *
+     * @param row   Row to set position to
+     * @param col   Column to set position to
+     */
     public void setPosition(int row, int col) {
         this.row = row;
         this.col = col;
         moveCount++;
     }
 
-    //Pretty self explanatory
     public Image getImage() {
         return image;
     }
 
-    //Also pretty self explanatory
     public PieceColor getColor() {
         return color;
     }
@@ -89,10 +102,25 @@ public abstract class Piece {
     }
 
     //Every piece type MUST write its own version of this
+    /**
+     * Checks if a piece on one space of the board can move to another space
+     * @param board The board the piece is one
+     * @param fromRow   Row the piece will move from
+     * @param fromCol   Column the piece will move from
+     * @param toRow Row the piece will move to
+     * @param toCol Column the piece will move to
+     * @return True, False, Enpassant, or Castle. Returns if the piece can move there,
+     *         or if it both can and is a "special" movement
+     */
     public abstract MoveTypes canMove(Board board, int fromRow, int fromCol, int toRow, int toCol);
 
-
-    // Shared helper and is true if the target square is empty or has an enemy
+    /**
+     * Shared helper and is true if the target square is empty or has an enemy
+     * @param board Board on which to check
+     * @param row   Row of target square
+     * @param col   Column of target square
+     * @return True if target square is empty or has an anemy
+     */
     protected boolean isEmptyOrEnemy(Board board, int row, int col) {
         Piece target = board.getPiece(row, col);
         return target == null || !target.getColor().equals(color) ;
@@ -102,6 +130,18 @@ public abstract class Piece {
     //ONLY call this for straight or diagonal moves like a rook or bishop or queen
     //Check the move shape FIRST with && or it will walk off the board and crash
     //It only checks the squares in between not the end square but we can use isEmptyOrEnemy for that
+
+    /**
+     * Checks if a pathway is clear
+     * Only check for straight OR diagonal moves
+     *
+     * @param board Board on which to check
+     * @param fromRow   One row end of pathway
+     * @param fromCol   One column end of pathway
+     * @param toRow Other row end of pathway
+     * @param toCol Other column end of pathway
+     * @return  Boolean true if the path is clear
+     */
     protected boolean isPathClear(Board board, int fromRow, int fromCol, int toRow, int toCol) {
         //Signum returns 1 for positive or -1 for negative or 0 for zero
         int stepR = Integer.signum(toRow - fromRow);
@@ -118,7 +158,11 @@ public abstract class Piece {
         return true;
     }
 
-
+    /**
+     * Checks all possible moves a piece can make
+     * And records them in Piece.validMoves[][]
+     * @param board Board the piece is on, so it can check against.
+     */
     public void checkMoves(Board board){
         int sideLength = board.sideLength;
         validMoves = new MoveTypes[sideLength][sideLength];

@@ -13,7 +13,10 @@ public class Board {
     private final List<Piece> captured = new ArrayList<>();
     public int turnCount = 0;
 
-
+    /**
+     * Initializes the board by running the setup() method
+     * Automatically places chess pieces
+     */
     public Board() {
         setup();
     }
@@ -36,6 +39,10 @@ public class Board {
         }
     }
 
+    /**
+     * Resets variables, then sets up board again
+     * Makes board ready for playing another match
+     */
     public void reset() {
         squares = new Piece[sideLength][sideLength];
         pieceList = new Piece[pieceCount];
@@ -45,12 +52,6 @@ public class Board {
         setup();
     }
 
-    /**
-     * Returns Piece at specified location on board
-     * @param row   row of piece on board
-     * @param col   column of piece on baord
-     * @return Piece object at specified location on board
-     */
     public Piece getPiece(int row, int col) {
         return squares[row][col];
     }
@@ -58,6 +59,7 @@ public class Board {
     public int getSelectedRow() {
         return selectedRow;
     }
+
     public int getSelectedCol() {
         return selectedCol;
     }
@@ -88,6 +90,8 @@ public class Board {
             default: myPiece = new Pawn(color, row, col); break;
         }
         squares[row][col] = myPiece;
+
+        // Add the piece to the list of pieces
         for (int i = 0; i < pieceList.length; i++) {
             if (pieceList[i] == null) {
                 pieceList[i] = myPiece;
@@ -96,7 +100,12 @@ public class Board {
         }
     }
 
-    //Returns true if (row, col) is now selected but false if it was deselected
+    /**
+     * Returns true if (row, col) is now selected but false if it was deselected
+     * @param row   Row to check if selected
+     * @param col   Column to check if selected
+     * @return  true if (row, col) is now selected but false if it was deselected
+     */
     public boolean select(int row, int col) {
         if (row == selectedRow && col == selectedCol) {
             selectedRow = -1;
@@ -108,7 +117,9 @@ public class Board {
         return true;
     }
 
-    //Unselects whatever was selected
+    /**
+     * Clears selection
+     */
     public void clearSelection() {
         selectedRow = -1;
         selectedCol = -1;
@@ -117,7 +128,8 @@ public class Board {
     /**
      * Overwrites one location on the board with data from another location,
      * and replaces data in original location with null
-     * <p> isLegalMove() must be checked before calling this</p>
+     *
+     * isLegalMove() must be checked before calling this
      *
      * @param fromRow   Row of data to be copied and removed
      * @param fromCol   Column of data to be copied and removed
@@ -146,8 +158,10 @@ public class Board {
 
     /**
      * Moves and deletes pieces in accordance with the "en passant" move in chess
-     * <p> Similar to the function of movePiece(), but an additional board space will be cleared
-     * with no piece replacing it</p>
+     *
+     * Similar to the function of movePiece(), but an additional board space will be cleared
+     * with no piece replacing it
+     *
      * @param fromRow   Row of data to be copied and removed
      * @param fromCol   Column of data to be copied and removed
      * @param toRow Row of data to be replaced
@@ -156,12 +170,15 @@ public class Board {
      */
     public int enPassant(int fromRow, int fromCol, int toRow, int toCol){
         Piece p = squares[fromRow][fromCol];
+
+        // facing of pawn
         int dir;
         if (p.getColor().equals(Piece.PieceColor.WHITE)) {
             dir = -1;
         } else {
             dir = 1;
         }
+
         Piece target = squares[toRow - dir][toCol];
         captured.add(target);
         for (int i = 0; i < pieceList.length; i++) {
@@ -169,7 +186,6 @@ public class Board {
                 pieceList[i] = null;
             }
         }
-
         squares[toRow][toCol] = p;
         squares[fromRow][fromCol] = null;
         squares[toRow - dir][toCol] = null;
@@ -181,6 +197,12 @@ public class Board {
         return dir;
     }
 
+    /**
+     * Promotes a Piece on a specific tile to another piece.
+     * @param row   Row of piece to promote
+     * @param col   Column of piece to promote
+     * @param promoteTo What rank to promote the piece to
+     */
     public void promote(int row, int col, Piece.Rank promoteTo){
         Piece p = getPiece(row, col);
         Piece.PieceColor color = p.getColor();
@@ -197,20 +219,35 @@ public class Board {
         makePiece(type, color, row, col);
     }
 
+    /**
+     * Moves and deletes pieces in accordance with the "castle" move in chess
+     *
+     * Similar to the function of movePiece(), but the king and rook are moved to very particular spots
+     *
+     * @param fromRow Original row position of king
+     * @param fromCol Original column position of king
+     * @param toRow Final row position of king
+     * @param toCol Final column position of king
+     */
     public void castle(int fromRow, int fromCol, int toRow, int toCol){
         Piece k = squares[fromRow][fromCol];
         Piece r;
+
+        // kingside
         if(toCol - fromCol > 0){
             r = squares[fromRow][7];
             squares[fromRow][7] = null;
             squares[toRow][5] = r;
             r.setPosition(toRow, 5);
+
+        // queenside
         } else {
             r = squares[fromRow][0];
             squares[fromRow][0] = null;
             squares[toRow][3] = r;
             r.setPosition(toRow, 3);
         }
+
         squares[toRow][toCol] = k;
         squares[fromRow][fromCol] = null;
         k.setPosition(toRow, toCol);
@@ -223,6 +260,11 @@ public class Board {
         turnCount++;
     }
 
+    /**
+     * Checks if a king is in check or not
+     * @param color Color of the king to check
+     * @return  Boolean if the king is in check or not
+     */
     public boolean isInCheck(Piece.PieceColor color) {
         //Find this colors king
         int kingR = -1, kingC = -1;
@@ -247,6 +289,16 @@ public class Board {
         return false;
     }
 
+    /**
+     * Similiar to movePiece(), but just checks if a move is legal
+     * "Illegal" moves are moves that would put the king into check upon their completion
+     *
+     * @param fromRow   Original row position of piece for potential move
+     * @param fromCol   Original column position of piece for potential move
+     * @param toRow Ending row position of piece for potential move
+     * @param toCol Ending column position of piece for potential move
+     * @return Boolean if move is legal
+     */
     public Piece.MoveTypes isLegalMove(int fromRow, int fromCol, int toRow, int toCol) {
         Piece p = squares[fromRow][fromCol];
         //No piece here so there is nothing to move
